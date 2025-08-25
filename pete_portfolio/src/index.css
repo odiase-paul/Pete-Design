@@ -4,5 +4,20 @@
   --color-dark-left: #0a0a0a;
   --color-gray-right: #131313;
   --color-gray-text: #ffffff9f;
+  --color-black-trans: #00000099;
+  --color-black-trans-2: #000000de;
+  --color-light-left: #121212;
+  --color-light-right: #363636;
+  --color-dull-bg: #f3f3f310;
   --font-share-signature: "Dancing Script", cursive;
 }
+.content-open {
+  @apply transition-all duration-300 w-[calc(100%-255px)];
+}
+
+.content-closed {
+  @apply transition-all duration-300 w-[calc(100%-60px)];
+}
+/* @utility flex-middle {
+  @apply flex justify-center items-center text-black-trans;
+}  */
