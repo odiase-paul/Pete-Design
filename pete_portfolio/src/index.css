@@ -5,11 +5,14 @@
   --color-gray-right: #131313;
   --color-gray-text: #ffffff9f;
   --color-black-trans: #00000099;
-  --color-black-trans-2: #000000de;
+  --color-black-trans-2: #000000b9;
   --color-light-left: #121212;
   --color-light-right: #363636;
   --color-dull-bg: #f3f3f310;
   --font-share-signature: "Dancing Script", cursive;
+  --font-clash-display: "Clash Display", sans-serif;
+  --font-raleway: "Raleway", sans-serif;
+  --color-dark-gray: #808080;
 }
 .content-open {
   @apply transition-all duration-300 w-[calc(100%-255px)];
@@ -18,6 +21,6 @@
 .content-closed {
   @apply transition-all duration-300 w-[calc(100%-60px)];
 }
-/* @utility flex-middle {
-  @apply flex justify-center items-center text-black-trans;
-}  */
+@utility flex-centralize {
+  @apply flex flex-col justify-center items-center;
+}

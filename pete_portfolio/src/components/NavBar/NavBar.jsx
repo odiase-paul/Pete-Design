@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import profileImage from "/src/assets/face.jpg";
+import profileImage from "/src/assets/profileImage.jpg";
 import { AnimatePresence, motion } from "framer-motion";
 import NavItem from "./NavItem";
 
@@ -27,8 +27,8 @@ const NavBar = () => {
 
   return (
     <Fragment>
-      <div className="flex h-screen w-full overflow-hidden ">
-        <header className="md:hidden max-md:fixed w-full bg-black-trans-2 backdrop-blur-[3px] text-gray-200 flex justify-between items-center p-4 ">
+      <div className="flex h-screen w-full overflow-hidden">
+        <header className="md:hidden max-md:fixed w-full bg-black-trans-2 backdrop-blur-[5px] text-gray-200 flex justify-between items-center p-4 z-40">
           <img
             src={profileImage}
             alt="profile"
@@ -74,7 +74,7 @@ const NavBar = () => {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeInOut" }}
-              className="md:hidden fixed inset-0 top-15 bg-black text-gray-200 flex flex-col items-center justify-center p-4 space-y-2 overflow-hidden"
+              className="md:hidden fixed inset-0 top-15 bg-black text-gray-200 flex flex-col items-center justify-center p-4 space-y-2 overflow-hidden z-40 gap-3"
             >
               <NavItem
                 icon={<Home size={18} />}
@@ -129,10 +129,10 @@ const NavBar = () => {
                 <p className="text-sm text-gray-400 mb-2">Follow me:</p>
                 <div className="flex gap-2">
                   <button className="bg-gray-800 p-2 rounded-lg">
-                    <X size={18} />
+                    <XIcon />
                   </button>
                   <button className="bg-gray-800 p-2 rounded-lg">
-                    <Instagram size={18} />
+                    <InstagramIcon />
                   </button>
                 </div>
               </div>
@@ -161,7 +161,7 @@ const NavBar = () => {
               )}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className={`bg-gray-800 p-2 rounded-full z-10 absolute transition-all duration-300 top-10 ${
+                className={`bg-gray-800 p-2 rounded-full z-30 absolute transition-all duration-300 top-10 ${
                   isOpen ? "left-60" : "left-11"
                 }`}
               >
@@ -283,8 +283,8 @@ const NavBar = () => {
             animate={{
               width: isOpen ? "calc(98.8% - 255px)" : "calc(98.8% - 60px)",
             }}
-            className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[3px] 
-      border-b border-gray-800 `}
+            className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] 
+      border-b border-gray-800 z-20`}
           >
             <div className="flex gap-5 justify-end">
               <div className="flex justify-center items-center gap-2 p-2">
