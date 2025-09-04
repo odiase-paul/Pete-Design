@@ -81,7 +81,7 @@ const First = () => {
     <div className=" text-white h-fit md:h-2/4 lg:h-3/4 xl:h-full md:pb-0  flex-centralize ">
       <div className="w-full">
         <div
-          className="hidden md:relative md:flex flex-col justify-center items-center mt-20 cursor-pointer border-gray-800 border-b px-2 pb-10"
+          className="hidden md:relative md:flex flex-col justify-center items-center mt-14 cursor-pointer border-gray-800 border-b px-2 pb-10"
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >

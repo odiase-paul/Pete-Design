@@ -11,6 +11,7 @@
   --color-dull-bg: #f3f3f310;
   --font-share-signature: "Dancing Script", cursive;
   --font-clash-display: "Clash Display", sans-serif;
+  --font-nunito: "Nunito", sans-serif;
   --font-raleway: "Raleway", sans-serif;
   --color-dark-gray: #808080;
 }
@@ -21,6 +22,10 @@
 .content-closed {
   @apply transition-all duration-300 w-[calc(100%-60px)];
 }
+
 @utility flex-centralize {
   @apply flex flex-col justify-center items-center;
+}
+@utility underline-section {
+  @apply border-gray-800 border-b pb-10 mb-10;
 }
