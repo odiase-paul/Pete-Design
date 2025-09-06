@@ -5,7 +5,33 @@ import second from "../../assets/image6.jpg";
 import thirdOne from "../../assets/image4.jpg";
 import thirdTwo from "../../assets/image5.jpg";
 import fourth from "../../assets/image3.jpg";
+import { useInView } from "react-intersection-observer";
+import { motion } from "framer-motion";
 const Fifth = () => {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const { ref: peteRef, inView: peteInView } = useInView({
+    triggerOnce: true,
+    threshold: 0.1,
+  });
+  const { ref: imageRef1, inView: imageInView1 } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const { ref: imageRef2, inView: imageInView2 } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const { ref: imageRef3, inView: imageInView3 } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const { ref: imageRef4, inView: imageInView4 } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
   return (
     <div className="font-clash-display text-white underline-section">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
@@ -14,40 +40,76 @@ const Fifth = () => {
         <p className="text-dark-gray">SAMPLES</p>
       </div>
       <div className="flex-centralize mt-10 px-5">
-        <p className="font-semibold text-center text-[min(6vw,2.5rem)] uppercase leading-7 md:leading-9">
+        <motion.p
+          ref={ref}
+          initial={{ y: 80, opacity: 0 }}
+          animate={inView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 0.4, ease: "easeIn" }}
+          className="font-semibold text-center text-[min(6vw,2.5rem)] uppercase leading-7 md:leading-9"
+        >
           Colors whisper, shapes align, A story unfolds in every line. Pixels
           dance, a canvas wide, Ideas and dreams in hues collide.
-        </p>
-        <p className="font-share-signature font-normal text-[min(8vw,2rem)] mt-10">
+        </motion.p>
+        <motion.p
+          ref={peteRef}
+          initial={{ y: 40, opacity: 0 }}
+          animate={peteInView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration: 0.4, ease: "easeIn" }}
+          className="font-share-signature font-normal text-[min(8vw,2rem)] mt-10"
+        >
           Pete Design
-        </p>
+        </motion.p>
       </div>
-      <div className="flex justify-between items-center mt-10 md:mt-20 px-5 brightness-90">
+      <motion.div
+        ref={imageRef1}
+        initial={{ y: 40, opacity: 0 }}
+        animate={imageInView1 ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 0.4, ease: "easeIn" }}
+        className="flex justify-between items-center mt-10 md:mt-20 px-5 brightness-90"
+      >
         <div className="w-[46%] lg:w-[40%] lg:h-[500px] ">
           <img className="w-full h-full rounded-2xl" src={firstOne} alt="" />
         </div>
         <div className="w-[46%] lg:w-[40%] lg:h-[500px]">
           <img className="w-full h-full rounded-2xl" src={firstTwo} alt="" />
         </div>
-      </div>
-      <div className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90">
+      </motion.div>
+      <motion.div
+        ref={imageRef2}
+        initial={{ y: 40, opacity: 0 }}
+        animate={imageInView2 ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 0.4, ease: "easeIn" }}
+        className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90"
+      >
         <div className="w-[55%] lg:w-[50%] lg:h-[500px]">
           <img className="w-full h-full rounded-2xl" src={second} alt="" />
         </div>
-      </div>
-      <div className="flex justify-between items-center mt-15 md:mt-30 px-5 brightness-90">
+      </motion.div>
+      <motion.div
+        ref={imageRef3}
+        initial={{ y: 40, opacity: 0 }}
+        animate={imageInView3 ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 0.4, ease: "easeIn" }}
+        className="flex justify-between items-center mt-15 md:mt-30 px-5 brightness-90"
+      >
         <div className="w-[46%]  lg:w-[40%] lg:h-[500px]">
           <img className="w-full h-full rounded-2xl" src={thirdOne} alt="" />
         </div>
         <div className="w-[46%]  lg:w-[40%] lg:h-[500px]">
           <img className="w-full h-full rounded-2xl" src={thirdTwo} alt="" />
         </div>
-      </div>
-      <div className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90">
+      </motion.div>
+      <motion.div
+        ref={imageRef4}
+        initial={{ y: 40, opacity: 0 }}
+        animate={imageInView4 ? { y: 0, opacity: 1 } : {}}
+        transition={{ duration: 0.4, ease: "easeIn" }}
+        className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90"
+      >
         <div className="w-[55%] lg:w-[50%] lg:h-[500px]">
           <img className="w-full h-full rounded-2xl" src={fourth} alt="" />
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };

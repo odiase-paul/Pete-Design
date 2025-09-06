@@ -3,6 +3,7 @@ import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
+import { HashLink } from "react-router-hash-link";
 const Footer = () => {
   const { ref: ref1, inView: inView1 } = useInView({
     triggerOnce: true,
@@ -81,10 +82,18 @@ const Footer = () => {
         className="flex-centralize sm:flex-row sm:justify-between gap-5 px-5 lg:px-20 mt-10 lg:mt-30 font-semibold text-[min(6vw,1rem)] max-sm:flex-col-reverse"
       >
         <div className="text-dark-gray">
-          <Link>WEBSITE BUILT BY PAKH</Link>
+          <Link className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">
+            WEBSITE BUILT BY PAKH
+          </Link>
         </div>
         <div className="flex">
-          <Link>BACK TO TOP</Link>
+          <HashLink
+            smooth
+            to="#homeTop"
+            className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+          >
+            BACK TO TOP
+          </HashLink>
           <ArrowUp />
         </div>
       </motion.div>

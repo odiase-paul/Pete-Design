@@ -1,19 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
-import {
-  motion,
-  useMotionValue,
-  useTransform,
-  animate,
-  useScroll,
-} from "framer-motion";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
 
 import imageOne from "../../assets/image1.jpg";
 import imageTwo from "../../assets/image2.jpg";
 import imageThree from "../../assets/image3.jpg";
 import imageFourth from "../../assets/image4.jpg";
-import imageFive from "../../assets/image5.jpg";
-import imageSix from "../../assets/image6.jpg";
 
 function Counter({ countNumber, suffix, title, inView }) {
   const count = useMotionValue(0);
@@ -57,8 +49,6 @@ const Sixth = () => {
     { countNumber: 95, suffix: "%", title: "Satisfaction" },
   ];
 
-  // working on
-
   const images = [imageOne, imageTwo, imageThree, imageFourth];
 
   return (
@@ -84,8 +74,6 @@ const Sixth = () => {
           ))}
         </div>
       </div>
-
-      {/* working on */}
 
       <div className="w-full h-[400px] overflow-hidden flex items-center mt-10 bg-[radial-gradient(circle,_#161616_2px,_transparent_1px)]  [background-size:5px_5px] relative">
         <div className="hidden sm:block absolute left-0 top-0 h-full w-8 md:w-10 lg:w-16 pointer-events-none z-10 bg-gradient-to-r from-black/100 to-transparent"></div>

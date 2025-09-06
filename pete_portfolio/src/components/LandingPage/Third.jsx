@@ -5,10 +5,10 @@ import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
+import { useInView } from "react-intersection-observer";
 
 const Third = () => {
   const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1279 });
-
   const year = new Date().getFullYear();
 
   const Images = [
@@ -20,7 +20,15 @@ const Third = () => {
       year: "2024 - 2025",
     },
   ];
-
+  const peteOdiase = "I'M PETER ODIASE BASED IN BENIN, NG.";
+  const { ref: peteRef, inView: peteInView } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+  const { ref, inView } = useInView({
+    threshold: 0.2,
+    triggerOnce: true,
+  });
   return (
     <div className="text-white font-clash-display border-gray-800 border-b pb-10 mb-10">
       <div className="p-5 py-10">
@@ -30,8 +38,20 @@ const Third = () => {
           <p className="text-dark-gray">PASSION</p>
         </div>
         <div className="md:flex justify-between mt-10 md:mt-20">
-          <h1 className="font-semibold text-[min(9vw,6rem)] md:text-[min(8vw,4rem)] w-[70%] md:w-[73%] lg:pe-[25%] max-md:mb-2 text-balance leading-11 sm:leading-13 md:leading-17 space-y-20">
-            I'M PETER ODIASE BASED IN BENIN, NG.
+          <h1
+            ref={peteRef}
+            className="font-semibold text-[min(9vw,6rem)] md:text-[min(8vw,4rem)] w-[70%] md:w-[73%] lg:pe-[25%] max-md:mb-2 text-balance leading-11 sm:leading-13 md:leading-17 space-y-20"
+          >
+            {peteOdiase.split("").map((word, index) => (
+              <motion.span
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                animate={peteInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: index * 0.1, duration: 0.1 }}
+              >
+                {word}
+              </motion.span>
+            ))}
           </h1>
           <div className="flex-1 flex flex-start md:text-balance justify-baseline items-end">
             <p className="text-[min(8vw,1rem)]">
@@ -48,9 +68,15 @@ const Third = () => {
           <p className="text-dark-gray">2021 - {year}</p>
         </div>
         <div className="md:flex justify-between mt-10 md:mt-20">
-          <h1 className="font-semibold text-[min(8vw,6rem)] w-[73%] max-md:mb-2 md:text-balance leading-9 sm:leading-12 md:leading-18 space-y-20">
+          <motion.h1
+            ref={ref}
+            initial={{ y: 40, opacity: 0 }}
+            animate={inView ? { y: 0, opacity: 1 } : {}}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="font-semibold text-[min(8vw,6rem)] w-[73%] max-md:mb-2 md:text-balance leading-9 sm:leading-12 md:leading-18 space-y-20"
+          >
             LATEST PROJECTS
-          </h1>
+          </motion.h1>
           <div className="flex-1 flex flex-start md:text-balance justify-baseline items-end">
             <p className="text-[min(8vw,1rem)]">
               Passionate about transforming ideas into clean, impactful designs

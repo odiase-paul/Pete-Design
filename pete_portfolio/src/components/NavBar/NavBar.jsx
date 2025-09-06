@@ -21,7 +21,7 @@ import { useMediaQuery } from "react-responsive";
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(true);
   const footerDate = new Date().getFullYear();
-  const [isActive, setIsActive] = useState("Home");
+
   const [mobileMenu, setMobileMenu] = useState(false);
   const isDesktop = useMediaQuery({ minWidth: 768 });
 
@@ -79,49 +79,40 @@ const NavBar = () => {
               <NavItem
                 icon={<Home size={18} />}
                 text="Home"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
+                route={"/"}
               />
               <NavItem
                 icon={<Briefcase size={18} />}
                 text="Projects"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
+                route={"/projects"}
               />
               <NavItem
                 icon={<Mail size={18} />}
                 text="Reach Me"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
+                route={"/reach-me"}
               />
               <p className="text-xs text-gray-500 m-2 px-3 ">GALLERY</p>
               <NavItem
                 icon={<Heart size={18} />}
                 text="Weddings"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
               />
               <NavItem
                 icon={<Image size={18} />}
                 text="Portraits"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
               />
               <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
-                isActive={isActive}
-                setIsActive={setIsActive}
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
               />
@@ -171,7 +162,9 @@ const NavBar = () => {
                 />
               </button>
             </div>
+
             {/*Desktop Nav Items */}
+
             <ul
               className={`${
                 isOpen ? "" : "justify-center items-center"
@@ -181,22 +174,19 @@ const NavBar = () => {
                 icon={<Home size={18} />}
                 text="Home"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
+                route={"/"}
               />
               <NavItem
                 icon={<Briefcase size={18} />}
                 text="Projects"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
+                route={"/projects"}
               />
               <NavItem
                 icon={<Mail size={18} />}
                 text="Reach Me"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
+                route={"/reach-me"}
               />
 
               {isOpen && (
@@ -206,22 +196,16 @@ const NavBar = () => {
                 icon={<Heart size={18} />}
                 text="Weddings"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
               />
               <NavItem
                 icon={<Image size={18} />}
                 text="Portraits"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
               />
               <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
                 isOpen={isOpen}
-                isActive={isActive}
-                setIsActive={setIsActive}
               />
             </ul>
           </div>
@@ -283,8 +267,7 @@ const NavBar = () => {
             animate={{
               width: isOpen ? "calc(98.8% - 255px)" : "calc(98.8% - 60px)",
             }}
-            className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] 
-      border-b border-gray-800 z-20`}
+            className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] border-b border-gray-800 z-20`}
           >
             <div className="flex gap-5 justify-end">
               <div className="flex justify-center items-center gap-2 p-2">
