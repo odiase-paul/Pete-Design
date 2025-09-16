@@ -1,11 +1,11 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, matchPath } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 
 const NavItem = ({ icon, text, isOpen, route, setMobileMenu }) => {
   const location = useLocation();
 
-  const activeItem = location.pathname === route;
+  const activeItem = !!matchPath({ path: route + "/*" }, location.pathname);
 
   return (
     <Link

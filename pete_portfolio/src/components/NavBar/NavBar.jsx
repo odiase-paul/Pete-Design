@@ -18,6 +18,8 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 
 import { Link, Outlet } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
+import Footer from "../LandingPage/Footer";
+import Faq from "../LandingPage/Faq";
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(true);
   const footerDate = new Date().getFullYear();
@@ -137,8 +139,8 @@ const NavBar = () => {
 
         {/* DESKTOP NAV ITEMS*/}
 
-        <motion.aside
-          animate={{ width: isOpen ? 255 : 60 }}
+        <aside
+          style={{ width: isOpen ? 255 : 60 }}
           className="hidden bg-black text-gray-200 md:flex flex-col border-e border-gray-800"
         >
           <div className="flex-1">
@@ -252,9 +254,9 @@ const NavBar = () => {
               </div>
             )}
           </div>
-        </motion.aside>
-        <motion.main
-          animate={{
+        </aside>
+        <main
+          style={{
             width: isDesktop
               ? isOpen
                 ? "calc(100% - 255px)"
@@ -263,8 +265,8 @@ const NavBar = () => {
           }}
           className={`overflow-y-auto`}
         >
-          <motion.nav
-            animate={{
+          <nav
+            style={{
               width: isOpen ? "calc(98.8% - 255px)" : "calc(98.8% - 60px)",
             }}
             className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] border-b border-gray-800 z-20`}
@@ -279,9 +281,15 @@ const NavBar = () => {
                 <PhoneCall size={15} />
               </Link>
             </div>
-          </motion.nav>
+          </nav>
           <Outlet />
-        </motion.main>
+          <div className="border-t border-gray-800 pt-10 mt-10 md:mt-30">
+            <Faq />
+          </div>
+          <div className="border-t border-gray-800 pt-10 mt-10 md:mt-30">
+            <Footer />
+          </div>
+        </main>
       </div>
     </Fragment>
   );

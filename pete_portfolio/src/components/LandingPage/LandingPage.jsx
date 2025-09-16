@@ -1,7 +1,5 @@
-import Faq from "./Faq";
 import Fifth from "./Fifth";
 import First from "./First";
-import Footer from "./Footer";
 import Fourth from "./Fourth";
 import Second from "./Second";
 import Seventh from "./Seventh";
@@ -18,8 +16,6 @@ const LandingPage = () => {
       <Fifth />
       <Sixth />
       <Seventh />
-      <Faq />
-      <Footer />
     </>
   );
 };

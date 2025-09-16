@@ -30,7 +30,7 @@ const Seventh = () => {
   ];
 
   return (
-    <div className="underline-section text-white font-clash-display">
+    <div className=" text-white font-clash-display">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">06</p>
         <p>//MY TOOLS</p>
