@@ -12,9 +12,14 @@ const Third = () => {
   const year = new Date().getFullYear();
 
   const Images = [
-    { id: 1, image: herel, paragraph: "HEREL", year: "2021 - 2025" },
     {
-      id: 1,
+      id: "herel-samples",
+      image: herel,
+      paragraph: "HEREL",
+      year: "2021 - 2025",
+    },
+    {
+      id: "boardroom-samples",
       image: love,
       paragraph: "BOARDROOM",
       year: "2024 - 2025",
@@ -94,7 +99,8 @@ const Third = () => {
           {Images.map((items, i) => {
             const [hovered, setHovered] = useState(false);
             return (
-              <div
+              <Link
+                to={`/projects/${items.id}`}
                 onMouseEnter={() => setHovered(true)}
                 onMouseLeave={() => setHovered(false)}
                 key={i}
@@ -159,7 +165,7 @@ const Third = () => {
                     </AnimatePresence>
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
