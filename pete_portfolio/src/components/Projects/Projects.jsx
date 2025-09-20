@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import herel from "../../assets/image1.jpg";
 import love from "../../assets/image4.jpg";
 import { useMediaQuery } from "react-responsive";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const Projects = () => {
   const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1279 });
@@ -30,7 +30,7 @@ const Projects = () => {
   });
 
   return (
-    <div className="text-white">
+    <div id="homeTop" className="text-white">
       <div className="flex-centralize px-5 mt-40">
         <motion.div
           ref={ref1}

@@ -44,7 +44,7 @@ const Samples = () => {
     return <h1 className="text-center font-nunito text-lg">Item not found</h1>;
 
   return (
-    <div className="mt-50 text-white">
+    <div id="homeTop" className="mt-50 text-white">
       <div className="px-5">
         <div className="flex-centralize px-5 mt-40">
           <motion.div

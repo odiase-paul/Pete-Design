@@ -1,7 +1,7 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+
 import { ArrowUp } from "lucide-react";
 import { HashLink } from "react-router-hash-link";
 const Footer = () => {
@@ -17,10 +17,7 @@ const Footer = () => {
     triggerOnce: true,
     threshold: 0.4,
   });
-  const { ref: ref4, inView: inView4 } = useInView({
-    triggerOnce: true,
-    threshold: 0.4,
-  });
+
   return (
     <div className="underline-section text-white font-clash-display">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
@@ -68,9 +65,12 @@ const Footer = () => {
               <p className="text-dark-gray">NIGERIA</p>
             </div>
             <div className="text-dark-gray">
-              <Link className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100">
+              <a
+                href="https://pauls-porfolio-ir2d.vercel.app/"
+                className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+              >
                 WEBSITE BUILT BY PAKH
-              </Link>
+              </a>
             </div>
           </div>
           <div className="flex-centralize gap-5 lg:gap-10">

@@ -264,6 +264,7 @@ const NavBar = () => {
               : "100%",
           }}
           className={`overflow-y-auto`}
+          id="app-shell"
         >
           <nav
             style={{
