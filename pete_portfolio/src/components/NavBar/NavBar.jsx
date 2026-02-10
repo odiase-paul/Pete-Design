@@ -106,12 +106,7 @@ const NavBar = () => {
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
               />
-              <NavItem
-                icon={<Image size={18} />}
-                text="Portraits"
-                isOpen={true}
-                setMobileMenu={setMobileMenu}
-              />
+
               <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
@@ -199,11 +194,7 @@ const NavBar = () => {
                 text="Weddings"
                 isOpen={isOpen}
               />
-              <NavItem
-                icon={<Image size={18} />}
-                text="Portraits"
-                isOpen={isOpen}
-              />
+
               <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
@@ -277,7 +268,10 @@ const NavBar = () => {
                 <p className="text-gray-400">Available</p>
                 <span className="bg-green-400 w-1.5 h-1.5 rounded"></span>
               </div>
-              <Link className="flex justify-center w-35 items-center gap-2 border-b-2 border-gray-800 bg-dull-bg hover:bg-gradient-to-r from-light-left to-light-right rounded-t-2xl transition-color duration-500 ease-in-out font-medium">
+              <Link
+                to="/reach-me"
+                className="flex justify-center w-35 items-center gap-2 border-b-2 border-gray-800 bg-dull-bg hover:bg-gradient-to-r from-light-left to-light-right rounded-t-2xl transition-color duration-500 ease-in-out font-medium"
+              >
                 <p>Reach Me</p>
                 <PhoneCall size={15} />
               </Link>

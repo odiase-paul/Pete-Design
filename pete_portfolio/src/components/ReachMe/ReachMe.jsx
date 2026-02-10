@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import displayPicture from "/src/assets/_KTL5580.jpg";
 import { ArrowUpRight } from "lucide-react";
@@ -25,7 +25,7 @@ const ReachMe = () => {
         import.meta.env.VITE_EMAILJS_SERVICE,
         import.meta.env.VITE_EMAILJS_TEMPLATE,
         formField,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       .then(
         (result) => {
@@ -36,7 +36,8 @@ const ReachMe = () => {
         (error) => {
           setErrorForm("Failed to send message");
           setTimeout(() => setErrorForm(null), 5000);
-        }
+          console.log(error);
+        },
       );
   };
 
