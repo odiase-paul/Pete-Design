@@ -1,21 +1,21 @@
-import Fifth from "./Fifth";
-import First from "./First";
-import Fourth from "./Fourth";
-import Second from "./Second";
-import Seventh from "./Seventh";
-import Sixth from "./Sixth";
-import Third from "./Third";
+import PeteDesignSample from "./PeteDesignSample";
+import PeteDesign from "./PeteDesign";
+import WhoIAm from "./WhoIAm";
+import PeteDesignImage from "./PeteDesignImage";
+import MyTools from "./MyTools";
+import Experience from "./Experience";
+import About from "./About";
 
 const LandingPage = () => {
   return (
     <>
-      <First />
-      <Second />
-      <Third />
-      <Fourth />
-      <Fifth />
-      <Sixth />
-      <Seventh />
+      <PeteDesign />
+      <PeteDesignImage />
+      <About />
+      <WhoIAm />
+      <PeteDesignSample />
+      <Experience />
+      <MyTools />
     </>
   );
 };

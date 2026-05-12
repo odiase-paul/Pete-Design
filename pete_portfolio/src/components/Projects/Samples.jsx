@@ -41,7 +41,7 @@ const Samples = () => {
   });
   const item = items.find((route) => route.id === id);
   if (!item)
-    return <h1 className="text-center font-nunito text-lg">Item not found</h1>;
+    return <h1 className="text-center font-raleway text-lg">Item not found</h1>;
 
   return (
     <div id="homeTop" className="mt-50 text-white">
@@ -67,7 +67,7 @@ const Samples = () => {
             <div className="lg:w-1/2 text-[min(5vw,1.3rem)] font-clash-display font-semibold uppercase">
               <p>{item.aboutClient}</p>{" "}
             </div>
-            <div className="lg:w-1/2 text-[min(5vw,1.1rem)] font-extralight font-nunito">
+            <div className="lg:w-1/2 text-[min(5vw,1.1rem)] font-extralight font-raleway">
               <p>{item.aboutClientWriteUp}</p>
             </div>
           </div>

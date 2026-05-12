@@ -49,24 +49,6 @@ const Fourth = () => {
         </p>
       </motion.div>
 
-      <div className="mt-20 flex items-center justify-center px-5">
-        <div
-          ref={ref}
-          className={`${isSmallScreen ? "h-[350px] w-[350px]" : ""} ${
-            isSmallScreenX2 ? "w-[400px] h-[400px]" : ""
-          } sm:w-[500px] sm:h-[500px] overflow-hidden relative rounded-3xl brightness-75`}
-        >
-          <motion.img
-            src={profilePicture}
-            alt="Zoom Effect"
-            className="w-full object-cover absolute bottom-10"
-            animate={{
-              scale: inView ? 2 : 1.4,
-            }}
-            transition={{ duration: 0.8, ease: "easeInOut" }}
-          />
-        </div>
-      </div>
       <div className="flex-centralize px-5 mt-20">
         <p
           ref={iCombineRef}
@@ -83,7 +65,7 @@ const Fourth = () => {
             </motion.span>
           ))}
         </p>
-        <p className="center text-balance text-[min(8vw,1.05rem)] leading-6 text-center font-light font-nunito mt-5 ">
+        <p className="center text-balance text-[min(8vw,1.05rem)] leading-6 text-center font-light font-raleway mt-5 ">
           I am a passionate and detail-oriented graphics designer specializing
           in crafting clean, modern, and visually engaging designs for digital
           platforms. With a strong eye for aesthetics and usability, I create

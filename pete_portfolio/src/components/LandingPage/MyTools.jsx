@@ -62,7 +62,7 @@ const Seventh = () => {
                 <p className="text-[min(5vw,1rem) font-medium uppercase">
                   {item.toolFunction}
                 </p>
-                <p className="font-nunito text-dark-gray text-[min(4vw,1rem)]">
+                <p className="font-raleway text-dark-gray text-[min(4vw,1rem)]">
                   {item.about}
                 </p>
               </motion.div>
