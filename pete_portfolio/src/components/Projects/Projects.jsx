@@ -37,7 +37,7 @@ const Projects = () => {
           initial={{ y: 100, opacity: 0 }}
           animate={inView1 ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 0.3, ease: "easeIn" }}
-          className="font-clash-display px-5"
+          className="font-helvetica px-5"
         >
           <h1 className="font-semibold text-[min(9vw,20rem)] md:text-[min(10vw,15rem)] lg:text-[min(12vw,20rem)]">
             PROJECTS
@@ -69,7 +69,7 @@ const Projects = () => {
                     }`}
                   />
                 </div>
-                <div className="flex justify-between font-medium font-clash-display text-[min(5vw,1.3rem)]">
+                <div className="flex justify-between font-medium font-raleway text-[min(5vw,1.3rem)]">
                   <div className="flex flex-col">
                     <p>{items.paragraph}</p>
                     <p className="text-dark-gray text-[min(5vw,0.8rem)]">

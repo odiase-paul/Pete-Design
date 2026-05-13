@@ -19,7 +19,7 @@ const Footer = () => {
   });
 
   return (
-    <div className="underline-section text-white font-clash-display">
+    <div className="underline-section text-white font-helvetica">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">08</p>
         <p>//FOOTER</p>
@@ -33,7 +33,7 @@ const Footer = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="px-5"
         >
-          <p className="text-center font-clash-display font-medium text-[min(6vw,1.3rem)]">
+          <p className="text-center font-helvetica font-medium text-[min(6vw,1.3rem)]">
             WITH GREAT POWER COMES GREAT RESPONSIBILITY
           </p>
         </motion.div>
@@ -51,7 +51,7 @@ const Footer = () => {
         </motion.div>
       </div>
 
-      <div className="">
+      <div className="font-raleway">
         <motion.div
           ref={ref2}
           initial={{ y: 100, opacity: 0 }}

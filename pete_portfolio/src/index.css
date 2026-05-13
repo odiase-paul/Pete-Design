@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Helvetica";
+  src: url("./assets/helvetica-font/Helvetica.ttf") format("truetype");
+}
+
 @theme {
   --color-dark-left: #0a0a0a;
   --color-gray-right: #131313;
@@ -13,6 +18,7 @@
   --font-clash-display: "Clash Display", sans-serif;
   --font-nunito: "Nunito", sans-serif;
   --font-raleway: "Raleway", sans-serif;
+  --font-helvetica: "Helvetica", sans-serif;
   --color-dark-gray: #808080;
   --color-button-right: #0000009d;
   --color-button-left: #000000dd;

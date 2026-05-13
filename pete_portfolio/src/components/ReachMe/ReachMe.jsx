@@ -50,7 +50,7 @@ const ReachMe = () => {
     <div id="homeTop" className="mt-30 text-white">
       <div className="pb-20 mb-10 border-b border-gray-800">
         <div className="flex-centralize gap-5 px-5 mb-20">
-          <h1 className="uppercase text-[min(8vw,4rem)] font-clash-display font-semibold text-center leading-10">
+          <h1 className="uppercase text-[min(8vw,4rem)] font-helvetica font-semibold text-center leading-10">
             Work with us
           </h1>
           <p className="font-raleway text-[min(5vw,1.1rem)] font-normal text-gray-text text-balance text-center">
@@ -69,7 +69,7 @@ const ReachMe = () => {
             </div>
             <div className="rounded-2xl p-5">
               <div className="mb-2">
-                <p className="uppercase text-[min(5vw,1.5rem)] font-clash-display font-semibold">
+                <p className="uppercase text-[min(5vw,1.5rem)] font-helvetica font-semibold">
                   Get in touch
                 </p>
               </div>
@@ -139,7 +139,7 @@ const ReachMe = () => {
         </div>
       </div>
       <div>
-        <div className="flex max-lg:flex-col max-lg:gap-10 justify-center items-center lg:items-start lg:justify-between font-clash-display px-5">
+        <div className="flex max-lg:flex-col max-lg:gap-10 justify-center items-center lg:items-start lg:justify-between font-raleway px-5">
           <div className="flex flex-col gap-3 lg:gap-5 text-[min(5vw,1.2rem)]">
             <div className="text-[min(5vw,0.8rem)] text-gray-text font-medium">
               <p className="max-lg:text-center">FOLLOW ME</p>

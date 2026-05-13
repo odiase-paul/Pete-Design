@@ -33,7 +33,7 @@ const Fifth = () => {
     threshold: 0.2,
   });
   return (
-    <div className="font-clash-display text-white underline-section">
+    <div className="font-helvetica text-white underline-section">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">04</p>
         <p>//PETE'S DESIGN</p>
@@ -45,7 +45,7 @@ const Fifth = () => {
           initial={{ y: 80, opacity: 0 }}
           animate={inView ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 0.4, ease: "easeIn" }}
-          className="font-semibold text-center text-[min(6vw,2.5rem)] uppercase leading-7 md:leading-9"
+          className="font-semibold text-center text-[min(5.5vw,2rem)] uppercase leading-7.5 sm:leading-10"
         >
           Colors whisper, shapes align, A story unfolds in every line. Pixels
           dance, a canvas wide, Ideas and dreams in hues collide.

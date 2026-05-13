@@ -2,6 +2,7 @@ import { Fragment, useState } from "react";
 import profileImage from "/src/assets/profileImage.jpg";
 import { AnimatePresence, motion } from "framer-motion";
 import NavItem from "./NavItem";
+import logo from "../../assets/Logo.png";
 
 import {
   Home,
@@ -29,14 +30,15 @@ const NavBar = () => {
 
   return (
     <Fragment>
-      <div className="flex h-screen w-full overflow-hidden">
+      <div className="flex h-screen w-full overflow-hidden font-raleway">
         <header className="md:hidden max-md:fixed w-full bg-black-trans-2 backdrop-blur-[5px] text-gray-200 flex justify-between items-center p-4 z-40">
           <img
             src={profileImage}
             alt="profile"
             className={`rounded-full ${isOpen ? "w-10 h-10" : "w-10 h-7"}`}
           />
-          <h1 className="text-xl font-signature">Pete Design</h1>
+          {/* <h1 className="text-xl">Pete Design</h1> */}
+          <img className="w-25" src={logo} alt="" />
           <button
             className="relative w-6 h-4 flex flex-col justify-between transition-all duration-300"
             onClick={() => setMobileMenu(!mobileMenu)}
@@ -99,7 +101,9 @@ const NavBar = () => {
                 setMobileMenu={setMobileMenu}
                 route={"/reach-me"}
               />
-              <p className="text-xs text-gray-500 m-2 px-3 ">GALLERY</p>
+              <p className="text-xs text-gray-500 m-2 px-3 font-raleway">
+                GALLERY
+              </p>
               <NavItem
                 icon={<Heart size={18} />}
                 text="Weddings"
@@ -125,7 +129,7 @@ const NavBar = () => {
                 </div>
               </div>
               <div className="text-xs text-gray-500 mt-4 flex flex-col items-center gap-2">
-                <p>© {footerDate} Pete Design. All rights reserved.</p>
+                <p>© {footerDate} Peete Design. All rights reserved.</p>
                 <p className="text-[#cac7c7]">Website by Pakh</p>
               </div>
             </motion.nav>
@@ -143,7 +147,8 @@ const NavBar = () => {
               className={`flex items-center justify-between p-3.5 border-b border-gray-800`}
             >
               {isOpen ? (
-                <h1 className="text-xl font-signature">Pete Design</h1>
+                // <h1 className="text-xl">Pete Design</h1>
+                <img className="w-25" src={logo} alt="" />
               ) : (
                 <h1 className="font-signature">P D</h1>
               )}
@@ -217,7 +222,7 @@ const NavBar = () => {
               />
               {isOpen && (
                 <div>
-                  <p className="font-medium">Pete Design</p>
+                  <p className="font-medium">Peete Design</p>
                   <p className="text-xs text-gray-400">Graphics Designer</p>
                 </div>
               )}
@@ -240,7 +245,7 @@ const NavBar = () => {
             {/* Footer */}
             {isOpen && (
               <div className="text-xs text-gray-500 mt-4 flex flex-col justify-center items-center">
-                <p>© {footerDate} Pete Design. All rights reserved.</p>
+                <p>© {footerDate} Peete Design. All rights reserved.</p>
                 <p className="mt-2">Website by Pakh</p>
               </div>
             )}

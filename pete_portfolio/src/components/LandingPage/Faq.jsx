@@ -36,7 +36,7 @@ const Faq = () => {
   ];
 
   return (
-    <div className=" text-white font-clash-display">
+    <div className=" text-white font-helvetica">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">07</p>
         <p>//FAQ</p>
@@ -53,7 +53,7 @@ const Faq = () => {
         <p className="leading-8 sm:leading-9 md:leading-10">ASKED QUESTIONS</p>
       </motion.div>
 
-      <div className="w-full max-w-3xl mx-auto p-5 mt-20">
+      <div className="w-full max-w-3xl mx-auto p-5 mt-20 font-raleway">
         {faqs.map((faq, index) => (
           <div
             key={index}

@@ -35,14 +35,14 @@ const Third = () => {
     triggerOnce: true,
   });
   return (
-    <div className="text-white font-clash-display border-gray-800 border-b pb-10 mb-10">
+    <div className="text-white font-helvetica border-gray-800 border-b pb-10 mb-10">
       <div className="p-5 py-10">
         <div className="flex justify-between items-center text-sm font-medium tracking-wide">
           <p className="text-dark-gray hidden md:block">01</p>
           <p>//ABOUT</p>
           <p className="text-dark-gray">PASSION</p>
         </div>
-        <div className="md:flex justify-between mt-10 md:mt-20">
+        <div className="md:flex justify-between mt-10 md:mt-20 gap-2">
           <h1
             ref={peteRef}
             className="font-semibold text-[min(9vw,6rem)] md:text-[min(8vw,4rem)] w-[70%] md:w-[73%] lg:pe-[25%] max-md:mb-2 text-balance leading-11 sm:leading-13 md:leading-17 space-y-20"
@@ -72,13 +72,13 @@ const Third = () => {
           <p>//PORTFOLIO</p>
           <p className="text-dark-gray">2021 - {year}</p>
         </div>
-        <div className="md:flex justify-between mt-10 md:mt-20">
+        <div className="md:flex justify-between mt-10 md:mt-20 gap-2">
           <motion.h1
             ref={ref}
             initial={{ y: 40, opacity: 0 }}
             animate={inView ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="font-semibold text-[min(8vw,6rem)] w-[73%] max-md:mb-2 md:text-balance leading-9 sm:leading-12 md:leading-18 space-y-20"
+            className="font-semibold text-[min(8vw,6rem)] w-[72%] max-md:mb-2 md:text-balance leading-10 sm:leading-12 md:leading-22 space-y-20"
           >
             LATEST PROJECTS
           </motion.h1>
@@ -115,7 +115,7 @@ const Third = () => {
                     }`}
                   />
                 </div>
-                <div className="flex justify-between font-medium font-clash-display text-[min(5vw,1.3rem)]">
+                <div className="flex justify-between font-medium font-helvetica text-[min(5vw,1.3rem)]">
                   <div className="flex flex-col">
                     <p>{items.paragraph}</p>
                     <p className="text-dark-gray text-[min(5vw,0.8rem)]">

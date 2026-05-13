@@ -1,7 +1,6 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
-import profilePicture from "../../assets/profielPicture.jpg";
 import { useMediaQuery } from "react-responsive";
 
 const Fourth = () => {
@@ -24,7 +23,7 @@ const Fourth = () => {
   const iCombineCreativity =
     "I combine creativity with technical expertise in tools like Adobe Photoshop, Illustrator, Lightroom, and InDesign to deliver professional designs optimized for both web and print.";
   return (
-    <div className="font-clash-display text-white underline-section">
+    <div className="font-helvetica text-white underline-section">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">03</p>
         <p>//WHO I AM</p>
@@ -39,12 +38,12 @@ const Fourth = () => {
       >
         <p
           className={`${isSmallScreen ? "leading-8 " : ""} ${
-            isSmallScreenX2 ? "leading-12" : ""
+            isSmallScreenX2 ? "leading-14" : ""
           } sm:leading-15`}
         >
           MORE ABOUT
         </p>
-        <p className="leading-8 sm:leading-10 md:leading-18 text-[min(9.5vw,6rem)]">
+        <p className="leading-8 sm:leading-10 md:leading-18 text-[min(9.5vw,5rem)]">
           PETE
         </p>
       </motion.div>
@@ -52,7 +51,7 @@ const Fourth = () => {
       <div className="flex-centralize px-5 mt-20">
         <p
           ref={iCombineRef}
-          className="text-[min(4vw,1.5rem)] leading-6 font-semibold text-center uppercase"
+          className="text-[min(4vw,1rem)] leading-6 md:leading-8 font-semibold text-center uppercase"
         >
           {iCombineCreativity.split("").map((word, index) => (
             <motion.span

@@ -52,7 +52,7 @@ const Samples = () => {
             initial={{ y: 100, opacity: 0 }}
             animate={inView1 ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 0.3, ease: "easeIn" }}
-            className="font-clash-display px-5"
+            className="font-helvetica px-5"
           >
             <h1 className="font-semibold text-[min(9vw,20rem)] md:text-[min(10vw,15rem)] lg:text-[min(12vw,7rem)] uppercase">
               {item.heading}
@@ -64,7 +64,7 @@ const Samples = () => {
         </div>
         <div>
           <div className="max-md:flex-col flex justify-between gap-5 mt-10">
-            <div className="lg:w-1/2 text-[min(5vw,1.3rem)] font-clash-display font-semibold uppercase">
+            <div className="lg:w-1/2 text-[min(5vw,1.3rem)] font-raleway font-semibold uppercase">
               <p>{item.aboutClient}</p>{" "}
             </div>
             <div className="lg:w-1/2 text-[min(5vw,1.1rem)] font-extralight font-raleway">

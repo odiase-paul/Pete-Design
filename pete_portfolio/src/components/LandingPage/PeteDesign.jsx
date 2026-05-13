@@ -7,6 +7,7 @@ import image3 from "/src/assets/image3.jpg";
 import image4 from "/src/assets/image4.jpg";
 import image5 from "/src/assets/image5.jpg";
 import image6 from "/src/assets/image6.jpg";
+import logo from "/src/assets/Logo.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 const First = () => {
@@ -80,7 +81,7 @@ const First = () => {
   return (
     <div
       id="homeTop"
-      className="  text-white h-fit md:h-2/4 lg:h-3/4 xl:h-full md:pb-0  flex-centralize "
+      className="text-white h-fit md:h-2/4 lg:h-3/4 xl:h-full md:pb-0 flex-centralize md:mt-15 lg:mt-0"
     >
       <div className="w-full">
         <div
@@ -88,22 +89,23 @@ const First = () => {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="flex-centralize">
+          <div className="flex-centralize gap-3">
             <motion.div
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.4, ease: "easeInOut", delay: 0.5 }}
               className="font-share-signature "
             >
-              <h1 className="text-[min(17.5vw,20rem)] max-lg:text-[min(12vw,20rem)] max-md:text-[min(10vw,20rem)]">
+              {/* <h1 className="text-[min(17.5vw,20rem)] max-lg:text-[min(12vw,20rem)] max-md:text-[min(10vw,20rem)]">
                 Pete Design
-              </h1>
+              </h1> */}
+              <img className="" src={logo} alt="" />
             </motion.div>
             <motion.p
               initial={{ y: 100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
-              className="text-[min(1.5vw,2rem)] font-clash-display font-medium text-center -tracking-tight"
+              className="text-[min(1.5vw,2rem)] font-helvetica font-medium text-center -tracking-tight"
               style={{ wordSpacing: "2px" }}
             >
               WHERE DESIGN ISN'T JUST DECORTION BUT ALSO COMMUNICATION
@@ -116,7 +118,7 @@ const First = () => {
                 key={index + "-" + mousePos.x + "-" + mousePos.y}
                 src={images[index]}
                 alt="hover"
-                className="absolute w-50 h-60 object-cover rounded-lg pointer-events-none"
+                className="absolute w-20 md:w-30 lg:w-50 h-30 md:h-40 lg:h-60 object-cover rounded-lg pointer-events-none"
                 style={{
                   top: mousePos.y,
                   left: mousePos.x,
@@ -183,7 +185,7 @@ const First = () => {
               className="flex-centralize"
             >
               <p
-                className="font-clash-display text-center text-[min(6vw,0.9rem)] uppercase w-3/4 font-medium"
+                className="font-helvetica text-center text-[min(6vw,0.9rem)] uppercase w-3/4 font-medium"
                 style={{ wordSpacing: "1px" }}
               >
                 Let’s transform your vision into visuals that stand out,
@@ -196,7 +198,7 @@ const First = () => {
             </motion.div>
           </div>
         </div>
-        <div className="flex flex-col gap-y-3 md:flex-row justify-between min-w-9/12 items-center mt-5 md:px-4 lg:px-30 text-[min(3vw,14px)] md:text-[min(1.5vw,14px)] font-clash-display font-medium tracking-wide border-gray-800 border-b px-2 pb-5 ">
+        <div className="flex flex-col gap-y-3 md:flex-row justify-between min-w-9/12 items-center mt-5 md:px-4 lg:px-30 text-[min(3vw,14px)] md:text-[min(1.5vw,14px)] font-helvetica font-medium tracking-wide border-gray-800 border-b px-2 pb-5 ">
           <div className="flex-centralize">
             <MapPin color="red" />
             <p className="mt-1 md:mt-3 ">BASED IN EDO,</p>
