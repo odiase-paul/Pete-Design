@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import herel from "../../assets/image1.jpg";
+import herel from "../../assets/HEREL/Legacy.jpg";
 import love from "../../assets/image4.jpg";
+import herelPlay from "../../assets/HEREL Play/Bvndle Coin.jpg";
+import anchoria from "../../assets/Anchoria Asset Management/Childrens Day 25.jpg";
 import { useMediaQuery } from "react-responsive";
 import { Link } from "react-router-dom";
 
@@ -17,10 +19,22 @@ const Projects = () => {
       id: "herel-samples",
     },
     {
+      image: herelPlay,
+      paragraph: "HEREL PLAY",
+      year: "2024 - 2025",
+      id: "herelPlay-samples",
+    },
+    {
       image: love,
       paragraph: "BOARDROOM",
       year: "2024 - 2025",
       id: "boardroom-samples",
+    },
+    {
+      image: anchoria,
+      paragraph: "ANCHORIA ASSET MANAGEMENT",
+      year: "2024 - 2025",
+      id: "anchoria-samples",
     },
   ];
 
@@ -47,8 +61,8 @@ const Projects = () => {
       <div>
         <div
           className={`${
-            isDesktop ? "h-[70vh]" : ""
-          } xl:h-[100vh] max-sm:flex-col max-sm:gap-10 flex justify-between gap-7 py-10 px-5 sm:px-10`}
+            isDesktop ? "" : ""
+          } grid grid-cols-1 sm:grid-cols-2 sm:gap-6 lg:gap-15 gap-10 pt-10 px-5 lg:px-10`}
         >
           {Images.map((items, i) => {
             const [hovered, setHovered] = useState(false);
@@ -69,7 +83,7 @@ const Projects = () => {
                     }`}
                   />
                 </div>
-                <div className="flex justify-between font-medium font-raleway text-[min(5vw,1.3rem)]">
+                <div className="flex justify-between gap-1 font-medium font-raleway text-[min(5vw,1.1rem)]">
                   <div className="flex flex-col">
                     <p>{items.paragraph}</p>
                     <p className="text-dark-gray text-[min(5vw,0.8rem)]">
@@ -77,7 +91,7 @@ const Projects = () => {
                     </p>
                   </div>
 
-                  <div className="relative w-6 h-6 overflow-hidden">
+                  <div className="relative w-6 h-6 overflow-hidden pr-5 lg:pr-0">
                     <AnimatePresence mode="wait">
                       {hovered ? (
                         <motion.div

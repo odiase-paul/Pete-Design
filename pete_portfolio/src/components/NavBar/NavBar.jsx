@@ -2,7 +2,8 @@ import { Fragment, useState } from "react";
 import profileImage from "/src/assets/profileImage.jpg";
 import { AnimatePresence, motion } from "framer-motion";
 import NavItem from "./NavItem";
-import logo from "../../assets/Logo.png";
+import logo from "../../assets/Asset 1.png";
+import halfLogo from "../../assets/Asset 2.png";
 
 import {
   Home,
@@ -150,7 +151,8 @@ const NavBar = () => {
                 // <h1 className="text-xl">Pete Design</h1>
                 <img className="w-25" src={logo} alt="" />
               ) : (
-                <h1 className="font-signature">P D</h1>
+                // <h1 className="font-signature">P D</h1>
+                <img className="w-25" src={halfLogo} alt="" />
               )}
               <button
                 onClick={() => setIsOpen(!isOpen)}

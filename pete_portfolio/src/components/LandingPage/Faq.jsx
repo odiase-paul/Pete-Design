@@ -47,13 +47,13 @@ const Faq = () => {
         initial={{ y: 80, opacity: 0 }}
         animate={inView ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="font-semibold mt-10 md:mt-20 text-[min(8vw,2.5rem)] flex-centralize"
+        className="font-semibold mt-10 md:mt-20 text-[min(7vw,2rem)] flex-centralize"
       >
-        <p className="leading-8 sm:leading-9 md:leading-10">FREQUENTLY</p>
-        <p className="leading-8 sm:leading-9 md:leading-10">ASKED QUESTIONS</p>
+        <p className="leading-7 sm:leading-9 md:leading-10">FREQUENTLY</p>
+        <p className="leading-7 sm:leading-9 md:leading-10">ASKED QUESTIONS</p>
       </motion.div>
 
-      <div className="w-full max-w-3xl mx-auto p-5 mt-20 font-raleway">
+      <div className="w-full max-w-3xl mx-auto p-5 mt-10 font-raleway">
         {faqs.map((faq, index) => (
           <div
             key={index}

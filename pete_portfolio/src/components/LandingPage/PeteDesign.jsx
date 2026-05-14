@@ -7,7 +7,7 @@ import image3 from "/src/assets/image3.jpg";
 import image4 from "/src/assets/image4.jpg";
 import image5 from "/src/assets/image5.jpg";
 import image6 from "/src/assets/image6.jpg";
-import logo from "/src/assets/Logo.png";
+import logo from "/src/assets/Asset 1.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 const First = () => {

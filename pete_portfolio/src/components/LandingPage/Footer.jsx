@@ -1,6 +1,7 @@
 import React from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
+import logo from "../../assets/Asset 1.png";
 
 import { ArrowUp } from "lucide-react";
 import { HashLink } from "react-router-hash-link";
@@ -45,9 +46,7 @@ const Footer = () => {
           transition={{ duration: 0.6, ease: "easeIn" }}
           className="font-share-signature px-5"
         >
-          <h1 className="text-[min(17.5vw,20rem)] md:text-[min(12vw,15rem)] lg:text-[min(15vw,20rem)]">
-            Pete Design
-          </h1>
+          <img src={logo} alt="" />
         </motion.div>
       </div>
 

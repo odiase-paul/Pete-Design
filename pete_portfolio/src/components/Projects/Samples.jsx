@@ -2,6 +2,15 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import SampleDisplay from "./SampleDisplay";
+
+import {
+  anchoriaImages,
+  boardroomImages,
+  herelImages,
+  herelPlayImage,
+} from "../../assets/images";
+
 const Samples = () => {
   const { id } = useParams();
   const items = [
@@ -11,6 +20,7 @@ const Samples = () => {
       aboutClient: "About Client",
       aboutClientWriteUp:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      images: herelImages,
     },
     {
       id: "boardroom-samples",
@@ -18,22 +28,24 @@ const Samples = () => {
       aboutClient: "About Client",
       aboutClientWriteUp:
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      images: boardroomImages,
     },
-    // {id: "",
-    //   heading: "",
-    //   aboutClient: "",
-    //   aboutClientWriteUp: ""
-    // },
-    // {id: "",
-    //   heading: "",
-    //   aboutClient: "",
-    //   aboutClientWriteUp: ""
-    // },
-    // {id: "",
-    //   heading: "",
-    //   aboutClient: "",
-    //   aboutClientWriteUp: ""
-    // },
+    {
+      id: "herelPlay-samples",
+      heading: "HEREL PLAY",
+      aboutClient: "About Client",
+      aboutClientWriteUp:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      images: herelPlayImage,
+    },
+    {
+      id: "anchoria-samples",
+      heading: "ANCHORIA",
+      aboutClient: "About Client",
+      aboutClientWriteUp:
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      images: anchoriaImages,
+    },
   ];
   const { ref: ref1, inView: inView1 } = useInView({
     threshold: 0.2,
@@ -59,9 +71,7 @@ const Samples = () => {
             </h1>
           </motion.div>
         </div>
-        <div className="">
-          <img src="" alt="" />
-        </div>
+
         <div>
           <div className="max-md:flex-col flex justify-between gap-5 mt-10">
             <div className="lg:w-1/2 text-[min(5vw,1.3rem)] font-raleway font-semibold uppercase">
@@ -70,6 +80,21 @@ const Samples = () => {
             <div className="lg:w-1/2 text-[min(5vw,1.1rem)] font-extralight font-raleway">
               <p>{item.aboutClientWriteUp}</p>
             </div>
+          </div>
+        </div>
+
+        {/* sampleDisplayBanner */}
+        <div className="mt-15">
+          <SampleDisplay images={item.images} />
+        </div>
+
+        {/* sampleDisplay */}
+
+        <div className="mt-15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {item.images.map((items, index) => {
+              return <img key={index} src={items} alt="" className="" />;
+            })}
           </div>
         </div>
       </div>
