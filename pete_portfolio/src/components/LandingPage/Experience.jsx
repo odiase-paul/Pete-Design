@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-
-import imageOne from "../../assets/image1.jpg";
-import imageTwo from "../../assets/image2.jpg";
-import imageThree from "../../assets/image3.jpg";
-import imageFourth from "../../assets/image4.jpg";
+import {
+  anchoriaImages,
+  boardroomImages,
+  herelImages,
+  herelPlayImage,
+} from "../../assets/images";
 
 function Counter({ countNumber, suffix, title, inView }) {
   const count = useMotionValue(0);
@@ -49,7 +50,12 @@ const Sixth = () => {
     { countNumber: 95, suffix: "%", title: "Satisfaction" },
   ];
 
-  const images = [imageOne, imageTwo, imageThree, imageFourth];
+  const images = [
+    herelImages,
+    herelPlayImage,
+    boardroomImages,
+    anchoriaImages,
+  ].flat(Infinity);
 
   return (
     <div className="font-helvetica text-white underline-section">
@@ -85,7 +91,7 @@ const Sixth = () => {
           transition={{
             repeat: Infinity,
             ease: "linear",
-            duration: 20,
+            duration: 150,
           }}
         >
           {[...images, ...images].map((src, i) => (

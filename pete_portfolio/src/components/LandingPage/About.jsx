@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import herel from "../../assets/image1.jpg";
+import herel from "../../assets/HEREL/Beyond.jpg";
 import love from "../../assets/image4.jpg";
 import { ArrowRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -91,11 +91,7 @@ const Third = () => {
         </div>
       </div>
       <div className="">
-        <div
-          className={`${
-            isDesktop ? "h-[70vh]" : ""
-          } xl:h-[100vh] max-sm:flex-col max-sm:gap-10 flex justify-between gap-7 py-10 px-5 sm:px-10`}
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2  py-10 px-5 sm:px-10 gap-10  sm:gap-7">
           {Images.map((items, i) => {
             const [hovered, setHovered] = useState(false);
             return (
@@ -110,7 +106,7 @@ const Third = () => {
                   <img
                     src={items.image}
                     alt=""
-                    className={`block w-full h-auto transform transition-all duration-500 ease-out ${
+                    className={`block w-full object-cover h-auto transform transition-all duration-500 ease-out ${
                       hovered ? "scale-110 brightness-40" : ""
                     }`}
                   />
