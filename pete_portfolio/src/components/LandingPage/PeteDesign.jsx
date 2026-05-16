@@ -96,9 +96,6 @@ const First = () => {
               transition={{ duration: 0.4, ease: "easeInOut", delay: 0.5 }}
               className="font-share-signature "
             >
-              {/* <h1 className="text-[min(17.5vw,20rem)] max-lg:text-[min(12vw,20rem)] max-md:text-[min(10vw,20rem)]">
-                Pete Design
-              </h1> */}
               <img className="" src={logo} alt="" />
             </motion.div>
             <motion.p
@@ -175,7 +172,7 @@ const First = () => {
               transition={{ duration: 0.4, ease: "easeInOut", delay: 0.2 }}
             >
               <h1 className="text-[min(20vw,5rem)] font-share-signature ">
-                Pete Design
+                Peete Design
               </h1>
             </motion.div>
             <motion.div
@@ -191,7 +188,10 @@ const First = () => {
                 Let’s transform your vision into visuals that stand out,
                 inspire, and leave a lasting impression
               </p>
-              <Link className="flex justify-center w-45 items-center gap-3 border-b-2 border-gray-800 bg-gradient-to-r from-light-left to-light-right rounded-t-2xl transition-color duration-500 ease-in-out font-medium mt-4 p-3">
+              <Link
+                to="/reach-me"
+                className="flex justify-center w-45 items-center gap-3 border-b-2 border-gray-800 bg-gradient-to-r from-light-left to-light-right rounded-t-2xl transition-color duration-500 ease-in-out font-medium mt-4 p-3"
+              >
                 <p>Reach Me</p>
                 <PhoneCall size={15} />
               </Link>

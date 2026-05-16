@@ -36,7 +36,7 @@ const Faq = () => {
   ];
 
   return (
-    <div className=" text-white font-helvetica">
+    <div className="text-white font-helvetica">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">07</p>
         <p>//FAQ</p>

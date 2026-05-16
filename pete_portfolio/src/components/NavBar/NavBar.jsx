@@ -38,7 +38,7 @@ const NavBar = () => {
             alt="profile"
             className={`rounded-full ${isOpen ? "w-10 h-10" : "w-10 h-7"}`}
           />
-          {/* <h1 className="text-xl">Pete Design</h1> */}
+
           <img className="w-25" src={logo} alt="" />
           <button
             className="relative w-6 h-4 flex flex-col justify-between transition-all duration-300"
@@ -148,10 +148,8 @@ const NavBar = () => {
               className={`flex items-center justify-between p-3.5 border-b border-gray-800`}
             >
               {isOpen ? (
-                // <h1 className="text-xl">Pete Design</h1>
                 <img className="w-25" src={logo} alt="" />
               ) : (
-                // <h1 className="font-signature">P D</h1>
                 <img className="w-25" src={halfLogo} alt="" />
               )}
               <button
@@ -235,12 +233,18 @@ const NavBar = () => {
               )}
               {isOpen && (
                 <div className="flex gap-1">
-                  <button className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right">
+                  <a
+                    href="https://x.com/PeteOdiase?t=J1as9Axny3R_d34k_suqPw&s=09"
+                    className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right"
+                  >
                     <XIcon />
-                  </button>
-                  <button className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right">
+                  </a>
+                  <a
+                    href="https://www.instagram.com/pete_odi?igsh=NTc4MTIwNjQ2YQ=="
+                    className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right"
+                  >
                     <InstagramIcon />
-                  </button>
+                  </a>
                 </div>
               )}
             </div>

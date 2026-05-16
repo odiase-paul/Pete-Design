@@ -55,7 +55,7 @@ const Sixth = () => {
     <div className="font-helvetica text-white underline-section">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide border-gray-800 border-b pb-10">
         <p className="text-dark-gray hidden md:block">05</p>
-        <p>//EXPEREINCE</p>
+        <p>//EXPERIENCE</p>
         <p className="text-dark-gray">STATS</p>
       </div>
       <div className="px-5 lg:px-15 border-gray-800 border-b pb-5">

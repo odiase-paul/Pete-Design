@@ -36,7 +36,7 @@ const Fifth = () => {
     <div className="font-helvetica text-white underline-section">
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">04</p>
-        <p>//PETE'S DESIGN</p>
+        <p>//PEETE'S DESIGN</p>
         <p className="text-dark-gray">SAMPLES</p>
       </div>
       <div className="flex-centralize mt-10 px-5">
@@ -57,7 +57,7 @@ const Fifth = () => {
           transition={{ duration: 0.4, ease: "easeIn" }}
           className="font-share-signature font-normal text-[min(8vw,2rem)] mt-10"
         >
-          Pete Design
+          Peete Design
         </motion.p>
       </div>
       <motion.div

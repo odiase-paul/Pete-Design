@@ -27,7 +27,7 @@ const Fourth = () => {
       <div className="px-5 flex justify-between items-center text-sm font-medium tracking-wide">
         <p className="text-dark-gray hidden md:block">03</p>
         <p>//WHO I AM</p>
-        <p className="text-dark-gray">PETE'S DESIGN</p>
+        <p className="text-dark-gray">PEETE'S DESIGN</p>
       </div>
       <motion.div
         ref={ref1}
@@ -44,7 +44,7 @@ const Fourth = () => {
           MORE ABOUT
         </p>
         <p className="leading-8 sm:leading-10 md:leading-18 text-[min(9.5vw,5rem)]">
-          PETE
+          PEETE
         </p>
       </motion.div>
 
