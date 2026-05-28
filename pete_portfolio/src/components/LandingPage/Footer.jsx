@@ -32,9 +32,9 @@ const Footer = () => {
           initial={{ y: 100, opacity: 0 }}
           animate={inView3 ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="px-5"
+          className=""
         >
-          <p className="text-center font-helvetica font-medium text-[min(6vw,1.3rem)]">
+          <p className="text-center font-helvetica font-medium text-[min(6vw,1.2rem)] leading-[min(7vw,1.5rem)]">
             WITH GREAT POWER COMES GREAT RESPONSIBILITY
           </p>
         </motion.div>
@@ -59,14 +59,14 @@ const Footer = () => {
           className="flex-centralize sm:flex-row sm:justify-between gap-5 px-5 lg:px-20 mt-10 lg:mt-15 font-medium"
         >
           <div className="flex-centralize gap-5 lg:gap-10">
-            <div className="flex-centralize">
+            <div className="flex-centralize text-[min(5vw,0.8rem)] leading-[min(7vw,1.5rem)]">
               <p className="">BASED IN BENIN,</p>
               <p className="text-dark-gray">NIGERIA</p>
             </div>
             <div className="text-dark-gray">
               <a
                 href="https://pauls-porfolio-ir2d.vercel.app/"
-                className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+                className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 text-[min(5vw,0.7rem)]"
               >
                 WEBSITE BUILT BY PAKH
               </a>
@@ -74,9 +74,13 @@ const Footer = () => {
           </div>
           <div className="flex-centralize gap-5 lg:gap-10">
             <div>
-              <p className="">GRAPHICS DESIGNER</p>
+              <p className="text-[min(5vw,0.8rem)] leading-[min(7vw,1.5rem)]">
+                GRAPHICS DESIGNER
+              </p>
               <div className="flex justify-center items-center gap-2">
-                <p className="text-gray-400">AVAILABLE</p>
+                <p className="text-gray-400 text-[min(5vw,0.8rem)] leading-[min(7vw,1.5rem)]">
+                  AVAILABLE
+                </p>
                 <span className="bg-green-400 w-1.5 h-1.5 rounded"></span>
               </div>
             </div>
@@ -86,11 +90,11 @@ const Footer = () => {
                 <HashLink
                   smooth
                   to="#homeTop"
-                  className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
+                  className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 text-[min(5vw,0.8rem)] leading-[min(7vw,1.5rem)]"
                 >
                   BACK TO TOP
                 </HashLink>
-                <ArrowUp />
+                <ArrowUp size={20} />
               </div>
             </div>
           </div>

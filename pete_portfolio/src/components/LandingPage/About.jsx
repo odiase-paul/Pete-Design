@@ -45,7 +45,7 @@ const Third = () => {
         <div className="md:flex justify-between mt-10 md:mt-20 gap-2">
           <h1
             ref={peteRef}
-            className="font-semibold text-[min(9vw,6rem)] md:text-[min(8vw,4rem)] w-[70%] md:w-[73%] lg:pe-[25%] max-md:mb-2 text-balance leading-11 sm:leading-13 md:leading-17 space-y-20"
+            className="font-semibold text-[min(9vw,6rem)] md:text-[min(6vw,4rem)] w-full md:w-[60%] lg:w-[73%] leading-[min(10vw,5rem)] md:leading-[min(6vw,4rem)] lg:pe-[25%] max-md:mb-2 text-balance  space-y-20"
           >
             {peteOdiase.split("").map((word, index) => (
               <motion.span
@@ -78,7 +78,7 @@ const Third = () => {
             initial={{ y: 40, opacity: 0 }}
             animate={inView ? { y: 0, opacity: 1 } : {}}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="font-semibold text-[min(8vw,6rem)] w-[72%] max-md:mb-2 md:text-balance leading-10 sm:leading-12 md:leading-22 space-y-20"
+            className="font-semibold text-[min(8vw,6rem)] md:text-[min(6vw,4rem)] lg:text-[min(8vw,7rem)] w-[72%] md:w-[60%] lg:w-[73%] max-md:mb-2 md:text-balance leading-[min(9vw,5rem)] md:leading-[min(7vw,5rem)] lg:leading-[min(8vw,7rem)] space-y-20"
           >
             LATEST PROJECTS
           </motion.h1>

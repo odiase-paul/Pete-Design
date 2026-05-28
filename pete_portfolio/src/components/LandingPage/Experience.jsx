@@ -7,6 +7,7 @@ import {
   herelImages,
   herelPlayImage,
 } from "../../assets/images";
+import ExperienceHeading from "./ExperienceHeading";
 
 function Counter({ countNumber, suffix, title, inView }) {
   const count = useMotionValue(0);
@@ -55,7 +56,7 @@ const Sixth = () => {
     herelPlayImage,
     boardroomImages,
     anchoriaImages,
-  ].flat(Infinity);
+  ].flat();
 
   return (
     <div className="font-helvetica text-white underline-section">
@@ -64,6 +65,7 @@ const Sixth = () => {
         <p>//EXPERIENCE</p>
         <p className="text-dark-gray">STATS</p>
       </div>
+
       <div className="px-5 lg:px-15 border-gray-800 border-b pb-5">
         <div
           ref={ref}
@@ -81,12 +83,14 @@ const Sixth = () => {
         </div>
       </div>
 
-      <div className="w-full h-[400px] overflow-hidden flex items-center mt-10 bg-[radial-gradient(circle,_#161616_2px,_transparent_1px)]  [background-size:5px_5px] relative">
+      <ExperienceHeading />
+
+      <div className="w-full h-[250px] sm:h-[300px] md:h-[450px] overflow-hidden flex items-center mt-10 bg-[radial-gradient(circle,_#161616_2px,_transparent_1px)]  [background-size:5px_5px] relative">
         <div className="block absolute left-0 top-0 h-full w-8 md:w-10 lg:w-16 pointer-events-none z-10 bg-gradient-to-r from-black/100 to-transparent"></div>
 
         <div className="block absolute right-0 top-0 h-full w-8 md:w-10 lg:w-16 pointer-events-none z-10 bg-gradient-to-l from-black/100 to-transparent"></div>
         <motion.div
-          className="flex gap-5 h-[500px] items-center justify-center"
+          className="flex gap-5 h-[350px] sm:h-[400px] md:h-[550px] items-center justify-center"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             repeat: Infinity,
@@ -99,7 +103,7 @@ const Sixth = () => {
               key={i}
               src={src}
               alt={`Slide ${i}`}
-              className="w-[300px] h-[350px] object-cover flex-shrink-0 rounded-2xl"
+              className="w-[180px] sm:w-[210px] md:w-[320px] h-[220px] sm:h-[250px] md:h-[400px] object-cover flex-shrink-0 rounded-2xl"
             />
           ))}
         </motion.div>

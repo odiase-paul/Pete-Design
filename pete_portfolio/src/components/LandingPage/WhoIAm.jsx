@@ -48,10 +48,10 @@ const Fourth = () => {
         </p>
       </motion.div>
 
-      <div className="flex-centralize px-5 mt-20">
+      <div className="flex-centralize px-5 mt-10">
         <p
           ref={iCombineRef}
-          className="text-[min(4vw,1rem)] leading-6 md:leading-8 font-semibold text-center uppercase"
+          className="text-[min(4vw,1rem)] leading-[min(7vw,1.3rem)] font-semibold text-center uppercase"
         >
           {iCombineCreativity.split("").map((word, index) => (
             <motion.span
@@ -64,7 +64,7 @@ const Fourth = () => {
             </motion.span>
           ))}
         </p>
-        <p className="center text-balance text-[min(8vw,1.05rem)] leading-6 text-center font-light font-raleway mt-5 ">
+        <p className="center text-balance text-[min(7vw,0.9rem)] leading-[min(7vw,1.2rem)] text-center font-light font-raleway mt-5 ">
           I am a passionate and detail-oriented graphics designer specializing
           in crafting clean, modern, and visually engaging designs for digital
           platforms. With a strong eye for aesthetics and usability, I create

@@ -89,7 +89,7 @@ const First = () => {
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="flex-centralize gap-3">
+          <div className="flex-centralize gap-10">
             <motion.div
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -165,14 +165,15 @@ const First = () => {
             </motion.div>
           </div>
 
-          <div className="flex-centralize gap-3">
+          <div className="flex-centralize gap-5">
             <motion.div
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.4, ease: "easeInOut", delay: 0.2 }}
             >
-              <h1 className="text-[min(20vw,5rem)] font-share-signature ">
-                Peete Design
+              <h1 className="text-[min(8vw,5rem)] font-raleway text-balance text-center font-medium leading-[min(10vw,5rem)]">
+                Creating Timeless <span className="text-red-700 ">Logo</span>{" "}
+                Design
               </h1>
             </motion.div>
             <motion.div
@@ -181,38 +182,11 @@ const First = () => {
               transition={{ duration: 0.4, ease: "easeOut" }}
               className="flex-centralize"
             >
-              <p
-                className="font-helvetica text-center text-[min(6vw,0.9rem)] uppercase w-3/4 font-medium"
-                style={{ wordSpacing: "1px" }}
-              >
+              <p className="font-helvetica text-center text-[min(6vw,1rem)] w-3/4">
                 Let’s transform your vision into visuals that stand out,
                 inspire, and leave a lasting impression
               </p>
-              <Link
-                to="/reach-me"
-                className="flex justify-center w-45 items-center gap-3 border-b-2 border-gray-800 bg-gradient-to-r from-light-left to-light-right rounded-t-2xl transition-color duration-500 ease-in-out font-medium mt-4 p-3"
-              >
-                <p>Reach Me</p>
-                <PhoneCall size={15} />
-              </Link>
             </motion.div>
-          </div>
-        </div>
-        <div className="flex flex-col gap-y-3 md:flex-row justify-between min-w-9/12 items-center mt-5 md:px-4 lg:px-30 text-[min(3vw,14px)] md:text-[min(1.5vw,14px)] font-helvetica font-medium tracking-wide border-gray-800 border-b px-2 pb-5 ">
-          <div className="flex-centralize">
-            <MapPin color="red" />
-            <p className="mt-1 md:mt-3 ">BASED IN EDO,</p>
-            <p className="text-dark-gray ">NIGERIA</p>
-          </div>
-          <div className="flex-centralize gap-1">
-            <Globe color="green" />
-            <p className="mt-1 md:mt-3 ">AVAILABLE ALL AROUND</p>
-            <p className="text-dark-gray ">WORLD WIDE</p>
-          </div>
-          <div className="flex-centralize">
-            <Paintbrush color="blue" />
-            <p className="mt-1 md:mt-3 ">GRAPHICS DESIGNER</p>
-            <p className="text-dark-gray ">TURNING PIXELS</p>
           </div>
         </div>
       </div>

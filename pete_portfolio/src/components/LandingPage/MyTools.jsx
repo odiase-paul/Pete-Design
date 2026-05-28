@@ -37,7 +37,7 @@ const Seventh = () => {
         <p className="text-dark-gray">HOW I CREATE</p>
       </div>
       <div className="flex flex-col lg:flex-row justify-center mt-10 px-5 gap-5">
-        <div className="lg:w-[40%] max-lg:mb-5 font-semibold text-[min(10vw,2.5rem)]">
+        <div className="lg:w-[40%] max-lg:mb-5 font-semibold text-[min(8vw,2rem)] lg:text-[min(10vw,2.5rem)]">
           <p className="max-lg:text-center">STACK & TOOLS</p>
         </div>
         <div className="lg:w-[60%] flex flex-col gap-10">
@@ -56,7 +56,7 @@ const Seventh = () => {
                 key={index}
                 className="flex flex-col gap-2"
               >
-                <p className="font-semibold text-[min(8vw,2rem)] uppercase">
+                <p className="font-semibold text-[min(7vw,1.4rem)] uppercase">
                   {item.heading}
                 </p>
                 <p className="text-[min(5vw,1rem) font-medium uppercase">

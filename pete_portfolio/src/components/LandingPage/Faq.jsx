@@ -47,10 +47,10 @@ const Faq = () => {
         initial={{ y: 80, opacity: 0 }}
         animate={inView ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="font-semibold mt-10 md:mt-20 text-[min(7vw,2rem)] flex-centralize"
+        className="font-semibold mt-10 md:mt-20 text-[min(7vw,2rem)] leading-[min(7vw,2rem)] flex-centralize"
       >
-        <p className="leading-7 sm:leading-9 md:leading-10">FREQUENTLY</p>
-        <p className="leading-7 sm:leading-9 md:leading-10">ASKED QUESTIONS</p>
+        <p className="">FREQUENTLY</p>
+        <p className="">ASKED QUESTIONS</p>
       </motion.div>
 
       <div className="w-full max-w-3xl mx-auto p-5 mt-10 font-raleway">
@@ -74,7 +74,9 @@ const Faq = () => {
               </span>
             </button>
             {openItems.includes(index) && (
-              <div className="pl-12 px-6 py-2 text-dark-gray">{faq.answer}</div>
+              <div className="pl-12 px-6 py-2 text-dark-gray text-[min(4vw,1rem)] leading-[min(5vw,1.8rem)]">
+                {faq.answer}
+              </div>
             )}
           </div>
         ))}

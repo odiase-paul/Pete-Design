@@ -45,7 +45,7 @@ const Fifth = () => {
           initial={{ y: 80, opacity: 0 }}
           animate={inView ? { y: 0, opacity: 1 } : {}}
           transition={{ duration: 0.4, ease: "easeIn" }}
-          className="font-semibold text-center text-[min(5.5vw,2rem)] uppercase leading-7.5 sm:leading-10"
+          className="font-semibold text-center text-[min(5.5vw,2rem)] uppercase leading-[min(6vw,2rem)] lg:leading-[min(6vw,2.5rem)]"
         >
           Colors whisper, shapes align, A story unfolds in every line. Pixels
           dance, a canvas wide, Ideas and dreams in hues collide.
@@ -67,10 +67,10 @@ const Fifth = () => {
         transition={{ duration: 0.4, ease: "easeIn" }}
         className="flex justify-between items-center mt-10 md:mt-20 px-5 brightness-90"
       >
-        <div className="w-[46%] lg:w-[40%] lg:h-[500px] ">
+        <div className="w-[48%] lg:w-[40%] h-fit ">
           <img className="w-full h-full rounded-2xl" src={firstOne} alt="" />
         </div>
-        <div className="w-[46%] lg:w-[40%] lg:h-[500px]">
+        <div className="w-[48%] lg:w-[40%] h-fit">
           <img className="w-full h-full rounded-2xl" src={firstTwo} alt="" />
         </div>
       </motion.div>
@@ -79,9 +79,9 @@ const Fifth = () => {
         initial={{ y: 40, opacity: 0 }}
         animate={imageInView2 ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.4, ease: "easeIn" }}
-        className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90"
+        className="flex justify-center items-center mt-7 md:mt-30 px-5 brightness-90"
       >
-        <div className="w-[55%] lg:w-[50%] lg:h-[500px]">
+        <div className="w-[55%] lg:w-[50%] h-fit">
           <img className="w-full h-full rounded-2xl" src={second} alt="" />
         </div>
       </motion.div>
@@ -90,12 +90,12 @@ const Fifth = () => {
         initial={{ y: 40, opacity: 0 }}
         animate={imageInView3 ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.4, ease: "easeIn" }}
-        className="flex justify-between items-center mt-15 md:mt-30 px-5 brightness-90"
+        className="flex justify-between items-center mt-7 md:mt-30 px-5 brightness-90"
       >
-        <div className="w-[46%]  lg:w-[40%] lg:h-[500px]">
+        <div className="w-[48%]  lg:w-[40%] h-fit">
           <img className="w-full h-full rounded-2xl" src={thirdOne} alt="" />
         </div>
-        <div className="w-[46%]  lg:w-[40%] lg:h-[500px]">
+        <div className="w-[48%]  lg:w-[40%] h-fit">
           <img className="w-full h-full rounded-2xl" src={thirdTwo} alt="" />
         </div>
       </motion.div>
@@ -104,9 +104,9 @@ const Fifth = () => {
         initial={{ y: 40, opacity: 0 }}
         animate={imageInView4 ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.4, ease: "easeIn" }}
-        className="flex justify-center items-center mt-15 md:mt-30 px-5 brightness-90"
+        className="flex justify-center items-center mt-7 md:mt-30 px-5 brightness-90"
       >
-        <div className="w-[55%] lg:w-[50%] lg:h-[500px]">
+        <div className="w-[55%] lg:w-[50%] h-fit">
           <img className="w-full h-full rounded-2xl" src={fourth} alt="" />
         </div>
       </motion.div>
