@@ -17,21 +17,21 @@ const Faq = () => {
   const faqs = [
     {
       serialNumber: "01",
-      question: "What is your return policy?",
+      question: "What design services do you offer?",
       answer:
-        "You can return any item within 30 days of purchase for a full refund. thejshdyhndh dheyjdehd eeyth",
+        "I craft brand identities, logos, social media graphics, event flyers, promotional visuals, and print-ready marketing materials tailored to your brand.",
     },
     {
       serialNumber: "02",
-      question: "How long does shipping take?",
+      question: "What tools do you use for your projects?",
       answer:
-        "Shipping usually takes 5–7 business days depending on your location.",
+        "I primarily work with Adobe Photoshop, Illustrator, InDesign, and Lightroom to deliver crisp visuals optimized for both web and print.",
     },
     {
       serialNumber: "03",
-      question: "Do you offer customer support?",
+      question: "How can we start a project together?",
       answer:
-        "Yes! We offer 24/7 customer support through email and live chat.",
+        "Head over to the Reach Me page to send your project brief, or reach out directly by phone or email so we can discuss your timeline and goals.",
     },
   ];
 
@@ -54,32 +54,39 @@ const Faq = () => {
       </motion.div>
 
       <div className="w-full max-w-3xl mx-auto p-5 mt-10 font-raleway">
-        {faqs.map((faq, index) => (
-          <div
-            key={index}
-            onClick={() => toggleFAQ(index)}
-            className="border-gray-800 border-y py-7 cursor-pointer"
-          >
-            <button className="w-full flex justify-between items-center text-left font-semibold text-lg cursor-pointer">
-              <div className="flex items-center gap-5 flex-1">
-                <span className="text-dark-gray font-medium text-sm">
-                  {faq.serialNumber}
+        {faqs.map((faq, index) => {
+          const isItemOpen = openItems.includes(index);
+          return (
+            <div
+              key={faq.serialNumber}
+              className="border-gray-800 border-y py-7"
+            >
+              <button
+                type="button"
+                aria-expanded={isItemOpen}
+                onClick={() => toggleFAQ(index)}
+                className="w-full flex justify-between items-center text-left font-semibold text-lg cursor-pointer"
+              >
+                <div className="flex items-center gap-5 flex-1">
+                  <span className="text-dark-gray font-medium text-sm">
+                    {faq.serialNumber}
+                  </span>
+                  <span className="uppercase text-[min(4vw,1.2rem)]">
+                    {faq.question}
+                  </span>
+                </div>
+                <span className="cursor-pointer">
+                  {isItemOpen ? <Minus /> : <Plus />}
                 </span>
-                <span className="uppercase text-[min(4vw,1.2rem)]">
-                  {faq.question}
-                </span>
-              </div>
-              <span className="cursor-pointer">
-                {openItems.includes(index) ? <Minus /> : <Plus />}
-              </span>
-            </button>
-            {openItems.includes(index) && (
-              <div className="pl-12 px-6 py-2 text-dark-gray text-[min(4vw,1rem)] leading-[min(5vw,1.8rem)]">
-                {faq.answer}
-              </div>
-            )}
-          </div>
-        ))}
+              </button>
+              {isItemOpen && (
+                <div className="pl-12 px-6 py-2 text-dark-gray text-[min(4vw,1rem)] leading-[min(5vw,1.8rem)]">
+                  {faq.answer}
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

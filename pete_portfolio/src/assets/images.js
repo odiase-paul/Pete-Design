@@ -62,6 +62,13 @@ import anchoriaImage12 from "/src/assets/Anchoria Asset Management/Tip.jpg";
 import anchoriaImage13 from "/src/assets/Anchoria Asset Management/Treasury Linked Bill.jpg";
 import anchoriaImage14 from "/src/assets/Anchoria Asset Management/Worker_s Day.jpg";
 
+import sampleImage1 from "/src/assets/image1.jpg";
+import sampleImage2 from "/src/assets/image2.jpg";
+import sampleImage3 from "/src/assets/image3.jpg";
+import sampleImage4 from "/src/assets/image4.jpg";
+import sampleImage5 from "/src/assets/image5.jpg";
+import sampleImage6 from "/src/assets/image6.jpg";
+
 export const herelPlayImage = [
   herelPlayImage1,
   herelPlayImage2,
@@ -132,4 +139,17 @@ export const anchoriaImages = [
   anchoriaImage12,
   anchoriaImage13,
   anchoriaImage14,
+];
+
+export const allGalleryImages = [
+  ...herelImages,
+  ...herelPlayImage,
+  ...boardroomImages,
+  ...anchoriaImages,
+  sampleImage1,
+  sampleImage2,
+  sampleImage3,
+  sampleImage4,
+  sampleImage5,
+  sampleImage6,
 ];

@@ -90,7 +90,7 @@ const Sixth = () => {
 
         <div className="block absolute right-0 top-0 h-full w-8 md:w-10 lg:w-16 pointer-events-none z-10 bg-gradient-to-l from-black/100 to-transparent"></div>
         <motion.div
-          className="flex gap-5 h-[350px] sm:h-[400px] md:h-[550px] items-center justify-center"
+          className="flex w-max shrink-0 gap-5 pr-5 h-[350px] sm:h-[400px] md:h-[550px] items-center will-change-transform"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             repeat: Infinity,
@@ -102,7 +102,9 @@ const Sixth = () => {
             <img
               key={i}
               src={src}
-              alt={`Slide ${i}`}
+              alt={`Portfolio design sample ${i + 1}`}
+              loading="lazy"
+              decoding="async"
               className="w-[180px] sm:w-[210px] md:w-[320px] h-[220px] sm:h-[250px] md:h-[400px] object-cover flex-shrink-0 rounded-2xl"
             />
           ))}

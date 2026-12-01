@@ -16,19 +16,21 @@ const SampleDisplay = ({ images }) => {
       <div className="block absolute right-0 top-0 h-full w-8 md:w-10 lg:w-16 pointer-events-none z-10 bg-gradient-to-l from-black/100 to-transparent"></div>
 
       <motion.div
-        className="flex gap-5 h-[200px] items-center justify-center"
+        key={images[0] || "empty"}
+        className="flex w-max shrink-0 gap-5 pr-5 h-[200px] items-center will-change-transform"
         animate={{ x: ["0%", "-50%"] }}
         transition={{
           repeat: Infinity,
           ease: "linear",
-          duration: 20,
+          duration: Math.max(20, images.length * 2),
         }}
       >
         {[...images, ...images].map((src, i) => (
           <img
             key={i}
             src={src}
-            alt={`Slide ${i}`}
+            alt={`Sample slide ${i + 1}`}
+            decoding="async"
             className="w-[160px] h-[170px] object-cover flex-shrink-0 rounded-2xl"
           />
         ))}

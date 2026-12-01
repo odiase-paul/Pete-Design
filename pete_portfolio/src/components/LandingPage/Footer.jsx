@@ -46,7 +46,7 @@ const Footer = () => {
           transition={{ duration: 0.6, ease: "easeIn" }}
           className="font-share-signature px-5"
         >
-          <img src={logo} alt="" />
+          <img src={logo} alt="Peete Design logo" />
         </motion.div>
       </div>
 
@@ -66,6 +66,8 @@ const Footer = () => {
             <div className="text-dark-gray">
               <a
                 href="https://pauls-porfolio-ir2d.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-dark-gray after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100 text-[min(5vw,0.7rem)]"
               >
                 WEBSITE BUILT BY PAKH

@@ -1,6 +1,33 @@
-import React from "react";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
+
+const ToolItem = ({ heading, toolFunction, about }) => {
+  const { ref, inView } = useInView({
+    triggerOnce: false,
+    threshold: 0.5,
+  });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ y: 50, opacity: 0 }}
+      animate={inView ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="flex flex-col gap-2"
+    >
+      <p className="font-semibold text-[min(7vw,1.4rem)] uppercase">
+        {heading}
+      </p>
+      <p className="text-[min(5vw,1rem)] font-medium uppercase">
+        {toolFunction}
+      </p>
+      <p className="font-raleway text-dark-gray text-[min(4vw,1rem)]">
+        {about}
+      </p>
+    </motion.div>
+  );
+};
+
 const Seventh = () => {
   const tools = [
     {
@@ -41,33 +68,14 @@ const Seventh = () => {
           <p className="max-lg:text-center">STACK & TOOLS</p>
         </div>
         <div className="lg:w-[60%] flex flex-col gap-10">
-          {tools.map((item, index) => {
-            const { ref, inView } = useInView({
-              triggerOnce: false,
-              threshold: 0.5,
-            });
-
-            return (
-              <motion.div
-                ref={ref}
-                initial={{ y: 50, opacity: 0 }}
-                animate={inView ? { y: 0, opacity: 1 } : { y: 30, opacity: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                key={index}
-                className="flex flex-col gap-2"
-              >
-                <p className="font-semibold text-[min(7vw,1.4rem)] uppercase">
-                  {item.heading}
-                </p>
-                <p className="text-[min(5vw,1rem) font-medium uppercase">
-                  {item.toolFunction}
-                </p>
-                <p className="font-raleway text-dark-gray text-[min(4vw,1rem)]">
-                  {item.about}
-                </p>
-              </motion.div>
-            );
-          })}
+          {tools.map((item) => (
+            <ToolItem
+              key={item.heading}
+              heading={item.heading}
+              toolFunction={item.toolFunction}
+              about={item.about}
+            />
+          ))}
         </div>
       </div>
     </div>

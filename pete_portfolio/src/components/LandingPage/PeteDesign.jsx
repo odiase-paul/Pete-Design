@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-
-import { Globe, MapPin, Paintbrush, PhoneCall } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import image1 from "/src/assets/image1.jpg";
 import image2 from "/src/assets/image2.jpg";
 import image3 from "/src/assets/image3.jpg";
@@ -15,7 +13,16 @@ const First = () => {
   const [visible, setVisible] = useState(false);
   const [index, setIndex] = useState(0);
   const containerRef = useRef(null);
+  const hideTimerRef = useRef(null);
   const [overlap, setOverlap] = useState(0);
+
+  useEffect(() => {
+    return () => {
+      if (hideTimerRef.current) {
+        clearTimeout(hideTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const updateOverlap = () => {
@@ -71,11 +78,16 @@ const First = () => {
       lastPos.current = { x, y };
     }
 
-    clearTimeout(window._hideTimer);
-    window._hideTimer = setTimeout(() => setVisible(false), 800);
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+    }
+    hideTimerRef.current = setTimeout(() => setVisible(false), 800);
   };
 
   const handleMouseLeave = () => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+    }
     setVisible(false);
   };
   return (
@@ -105,7 +117,7 @@ const First = () => {
               className="text-[min(1.5vw,2rem)] font-helvetica font-medium text-center -tracking-tight"
               style={{ wordSpacing: "2px" }}
             >
-              WHERE DESIGN ISN'T JUST DECORTION BUT ALSO COMMUNICATION
+              WHERE DESIGN ISN'T JUST DECORATION BUT ALSO COMMUNICATION
             </motion.p>
           </div>
 
@@ -161,7 +173,7 @@ const First = () => {
                 alt="Right"
                 className="w-50 h-70 object-cover rounded-xl rotate-[8deg] z-10 flex-shrink-0 transition-all duration-500 relative"
               />
-              <div className="absolute bottom-0 w-screen h-20 bg-gradient-to-t from-black via-black/80 to-transparent z-12" />
+              <div className="absolute bottom-0 w-full h-20 bg-gradient-to-t from-black via-black/80 to-transparent z-12" />
             </motion.div>
           </div>
 

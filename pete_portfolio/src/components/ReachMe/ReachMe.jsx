@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
 import displayPicture from "/src/assets/_KTL5580.jpg";
 import { ArrowUpRight } from "lucide-react";
+
+const RECIPIENT_EMAIL =
+  import.meta.env.VITE_CONTACT_EMAIL || "peterodiase8@gmail.com";
+
+
 const defaultFields = {
   name: "",
   email: "",
@@ -10,35 +14,68 @@ const defaultFields = {
 };
 const ReachMe = () => {
   const [formField, setFormField] = useState(defaultFields);
+  const [isSending, setIsSending] = useState(false);
   const [successForm, setSuccessForm] = useState(null);
   const [errorForm, setErrorForm] = useState(null);
 
   const { name, email, subject, message } = formField;
-  const isFormFilled =
-    formField.name && formField.email && formField.subject && formField.message;
+  const isFormFilled = Boolean(
+    name.trim() && email.trim() && subject.trim() && message.trim(),
+  );
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
 
-    emailjs
-      .send(
-        import.meta.env.VITE_EMAILJS_SERVICE,
-        import.meta.env.VITE_EMAILJS_TEMPLATE,
-        formField,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-      )
-      .then(
-        (result) => {
-          setSuccessForm("Your message has been sent successully!");
-          setFormField(defaultFields);
-          setTimeout(() => setSuccessForm(null), 5000);
-        },
-        (error) => {
-          setErrorForm("Failed to send message");
-          setTimeout(() => setErrorForm(null), 5000);
-          console.log(error);
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
+
+    if (!payload.name || !payload.email || !payload.subject || !payload.message) {
+      setErrorForm("Please fill in all fields before sending.");
+      return;
+    }
+
+    setIsSending(true);
+    setErrorForm(null);
+    setSuccessForm(null);
+
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(RECIPIENT_EMAIL)}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: payload.name,
+            email: payload.email,
+            _replyto: payload.email,
+            _subject: `[Peete Design] ${payload.subject}`,
+            message: payload.message,
+          }),
         },
       );
+
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.success === false || data.success === "false") {
+        throw new Error(data.message || "Failed to send message.");
+      }
+
+      setSuccessForm("Your message has been sent successfully!");
+      setFormField(defaultFields);
+      setTimeout(() => setSuccessForm(null), 5000);
+    } catch (err) {
+      setErrorForm(err.message || "Failed to send message.");
+      setTimeout(() => setErrorForm(null), 6000);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -47,7 +84,7 @@ const ReachMe = () => {
   };
 
   return (
-    <div id="homeTop" className="mt-30 text-white">
+    <div id="homeTop" className="mt-24 md:mt-16 text-white">
       <div className="pb-20 mb-10 border-b border-gray-800">
         <div className="flex-centralize gap-5 px-5 mb-20">
           <h1 className="uppercase text-[min(8vw,4rem)] font-helvetica font-semibold text-center leading-10">
@@ -78,7 +115,7 @@ const ReachMe = () => {
                 onSubmit={handleSubmit}
               >
                 <input
-                  className="capitalize bg-gray-right text-[#ffffff] rounded-sm border-grey px-3 py-4 text-[min(4vw,14px)] outline-none"
+                  className="capitalize bg-gray-right text-[#ffffff] rounded-sm border border-gray-800 px-3 py-4 text-[min(4vw,14px)] outline-none"
                   type="text"
                   placeholder="Your Name"
                   onChange={handleChange}
@@ -87,7 +124,7 @@ const ReachMe = () => {
                   required
                 />
                 <input
-                  className="bg-gray-right text-[#ffffff] rounded-sm border-grey px-3 py-4 text-[min(4vw,14px)] outline-none"
+                  className="bg-gray-right text-[#ffffff] rounded-sm border border-gray-800 px-3 py-4 text-[min(4vw,14px)] outline-none"
                   type="email"
                   placeholder="Email"
                   onChange={handleChange}
@@ -96,7 +133,7 @@ const ReachMe = () => {
                   required
                 />
                 <input
-                  className="first-letter:capitalize bg-gray-right text-[#ffffff] rounded-sm border-grey px-3 py-4 text-[min(4vw,14px)] outline-none"
+                  className="first-letter:capitalize bg-gray-right text-[#ffffff] rounded-sm border border-gray-800 px-3 py-4 text-[min(4vw,14px)] outline-none"
                   type="text"
                   placeholder="Subject"
                   onChange={handleChange}
@@ -105,7 +142,7 @@ const ReachMe = () => {
                   required
                 />
                 <textarea
-                  className=" first-letter:capitalize bg-gray-right h-40 text-[#ffffff]  rounded-sm border-grey px-3 py-2 text-[min(4vw,14px)] outline-none"
+                  className="first-letter:capitalize bg-gray-right h-40 text-[#ffffff] rounded-sm border border-gray-800 px-3 py-2 text-[min(4vw,14px)] outline-none"
                   placeholder="Message"
                   name="message"
                   onChange={handleChange}
@@ -123,15 +160,14 @@ const ReachMe = () => {
                   </p>
                 )}
                 <button
-                  className={`rounded-4xl px-10 py-4 text-[min(4vw,14px)] font-semibold tracking-widest ${
-                    isFormFilled
+                  className={`rounded-4xl px-10 py-4 text-[min(4vw,14px)] font-semibold tracking-widest ${isFormFilled && !isSending
                       ? "bg-gray-right cursor-pointer"
-                      : "bg-dark cursor-not-allowed"
-                  }`}
+                      : "bg-gray-900 text-gray-500 cursor-not-allowed"
+                    }`}
                   type="submit"
-                  disabled={!isFormFilled}
+                  disabled={!isFormFilled || isSending}
                 >
-                  Send Message
+                  {isSending ? "Sending..." : "Send Message"}
                 </button>
               </form>
             </div>
@@ -148,6 +184,8 @@ const ReachMe = () => {
               <div className="flex items-center">
                 <a
                   href="https://www.instagram.com/pete_odi?igsh=NTc4MTIwNjQ2YQ=="
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 hover:after:scale-x-100"
                 >
                   INSTAGRAM
@@ -157,6 +195,8 @@ const ReachMe = () => {
               <div className="flex items-center">
                 <a
                   href="https://x.com/PeteOdiase?t=J1as9Axny3R_d34k_suqPw&s=09"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="relative inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-white after:origin-left after:scale-x-0 after:transition-transform after:duration-500 hover:after:scale-x-100"
                 >
                   TWITTER
@@ -178,7 +218,7 @@ const ReachMe = () => {
               <p className="max-lg:text-center">EMAIL</p>
             </div>
             <div className="font-medium">
-              <p>peterodiase8@gmail.com</p>
+              <a href={`mailto:${RECIPIENT_EMAIL}`}>{RECIPIENT_EMAIL}</a>
             </div>
           </div>
         </div>

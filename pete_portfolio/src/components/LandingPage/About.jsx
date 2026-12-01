@@ -1,14 +1,11 @@
-import React, { useState } from "react";
 import herel from "../../assets/HEREL/Beyond.jpg";
 import love from "../../assets/image4.jpg";
-import { ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useMediaQuery } from "react-responsive";
 import { useInView } from "react-intersection-observer";
+import ProjectCard from "../Common/ProjectCard";
 
 const Third = () => {
-  const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1279 });
   const year = new Date().getFullYear();
 
   const Images = [
@@ -91,79 +88,16 @@ const Third = () => {
         </div>
       </div>
       <div className="">
-        <div className="grid grid-cols-1 sm:grid-cols-2  py-10 px-5 sm:px-10 gap-10  sm:gap-7">
-          {Images.map((items, i) => {
-            const [hovered, setHovered] = useState(false);
-            return (
-              <Link
-                to={`/projects/${items.id}`}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-                key={i}
-                className="h-full flex flex-col gap-5"
-              >
-                <div className="overflow-hidden rounded-xl">
-                  <img
-                    src={items.image}
-                    alt=""
-                    className={`block w-full object-cover h-auto transform transition-all duration-500 ease-out ${
-                      hovered ? "scale-110 brightness-40" : ""
-                    }`}
-                  />
-                </div>
-                <div className="flex justify-between font-medium font-helvetica text-[min(5vw,1.3rem)]">
-                  <div className="flex flex-col">
-                    <p>{items.paragraph}</p>
-                    <p className="text-dark-gray text-[min(5vw,0.8rem)]">
-                      {items.year}
-                    </p>
-                  </div>
-
-                  <div className="relative w-6 h-6 overflow-hidden">
-                    <AnimatePresence mode="wait">
-                      {hovered ? (
-                        <motion.div
-                          key="hover"
-                          initial={{ x: -20, opacity: 0 }}
-                          animate={{
-                            x: 0,
-                            opacity: 1,
-                            transition: { delay: 0.1, duration: 0.3 },
-                          }}
-                          exit={{
-                            x: -20,
-                            opacity: 0,
-                            transition: { duration: 0.3 },
-                          }}
-                          className="absolute"
-                        >
-                          <ArrowRight size={22} />
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="default"
-                          initial={{ x: 20, opacity: 0 }}
-                          animate={{
-                            x: 0,
-                            opacity: 1,
-                            transition: { delay: 0.1, duration: 0.3 },
-                          }}
-                          exit={{
-                            x: 20,
-                            opacity: 0,
-                            transition: { duration: 0.3 },
-                          }}
-                          className="absolute"
-                        >
-                          <ArrowRight size={22} />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 py-10 px-5 sm:px-10 gap-10 sm:gap-7">
+          {Images.map((items) => (
+            <ProjectCard
+              key={items.id}
+              id={items.id}
+              image={items.image}
+              title={items.paragraph}
+              year={items.year}
+            />
+          ))}
         </div>
         <div className="flex justify-center items-center">
           <Link

@@ -1,16 +1,12 @@
-import React, { useState } from "react";
 import { useInView } from "react-intersection-observer";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import herel from "../../assets/HEREL/Legacy.jpg";
 import love from "../../assets/image4.jpg";
 import herelPlay from "../../assets/HEREL Play/Bvndle Coin.jpg";
 import anchoria from "../../assets/Anchoria Asset Management/Childrens Day 25.jpg";
-import { useMediaQuery } from "react-responsive";
-import { Link } from "react-router-dom";
+import ProjectCard from "../Common/ProjectCard";
 
 const Projects = () => {
-  const isDesktop = useMediaQuery({ minWidth: 1024, maxWidth: 1279 });
   const Images = [
     {
       image: herel,
@@ -45,7 +41,7 @@ const Projects = () => {
 
   return (
     <div id="homeTop" className="text-white">
-      <div className="flex-centralize px-5 mt-40">
+      <div className="flex-centralize px-5 mt-28 md:mt-20">
         <motion.div
           ref={ref1}
           initial={{ y: 100, opacity: 0 }}
@@ -59,83 +55,18 @@ const Projects = () => {
         </motion.div>
       </div>
       <div>
-        <div
-          className={`${
-            isDesktop ? "" : ""
-          } grid grid-cols-1 sm:grid-cols-2 sm:gap-6 lg:gap-15 gap-10 pt-10 px-5 lg:px-10`}
-        >
-          {Images.map((items, i) => {
-            const [hovered, setHovered] = useState(false);
-            return (
-              <Link
-                to={`/projects/${items.id}`}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => setHovered(false)}
-                key={i}
-                className="h-full flex flex-col gap-5"
-              >
-                <div className="overflow-hidden rounded-xl">
-                  <img
-                    src={items.image}
-                    alt=""
-                    className={`block w-full h-auto transform transition-all duration-500 ease-out ${
-                      hovered ? "scale-110 brightness-40" : ""
-                    }`}
-                  />
-                </div>
-                <div className="flex justify-between gap-1 font-medium font-raleway text-[min(5vw,1.1rem)]">
-                  <div className="flex flex-col">
-                    <p>{items.paragraph}</p>
-                    <p className="text-dark-gray text-[min(5vw,0.8rem)]">
-                      {items.year}
-                    </p>
-                  </div>
-
-                  <div className="relative w-6 h-6 overflow-hidden pr-5 lg:pr-0">
-                    <AnimatePresence mode="wait">
-                      {hovered ? (
-                        <motion.div
-                          key="hover"
-                          initial={{ x: -20, opacity: 0 }}
-                          animate={{
-                            x: 0,
-                            opacity: 1,
-                            transition: { delay: 0.1, duration: 0.3 },
-                          }}
-                          exit={{
-                            x: -20,
-                            opacity: 0,
-                            transition: { duration: 0.3 },
-                          }}
-                          className="absolute"
-                        >
-                          <ArrowRight size={22} />
-                        </motion.div>
-                      ) : (
-                        <motion.div
-                          key="default"
-                          initial={{ x: 20, opacity: 0 }}
-                          animate={{
-                            x: 0,
-                            opacity: 1,
-                            transition: { delay: 0.1, duration: 0.3 },
-                          }}
-                          exit={{
-                            x: 20,
-                            opacity: 0,
-                            transition: { duration: 0.3 },
-                          }}
-                          className="absolute"
-                        >
-                          <ArrowRight size={22} />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-6 lg:gap-15 gap-10 pt-10 px-5 lg:px-10">
+          {Images.map((items) => (
+            <ProjectCard
+              key={items.id}
+              id={items.id}
+              image={items.image}
+              title={items.paragraph}
+              year={items.year}
+              metaClassName="font-raleway text-[min(5vw,1.1rem)]"
+              arrowWrapperClassName="pr-5 lg:pr-0"
+            />
+          ))}
         </div>
       </div>
     </div>

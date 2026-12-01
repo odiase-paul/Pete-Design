@@ -4,10 +4,6 @@ import { motion } from "framer-motion";
 import { useMediaQuery } from "react-responsive";
 
 const Fourth = () => {
-  const { ref: ref, inView: inView } = useInView({
-    triggerOnce: false,
-    threshold: 0.6,
-  });
   const { ref: ref1, inView: inView1 } = useInView({
     triggerOnce: true,
     threshold: 0.2,

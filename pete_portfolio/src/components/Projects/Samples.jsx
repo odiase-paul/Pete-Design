@@ -1,8 +1,8 @@
-import React from "react";
 import { useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import SampleDisplay from "./SampleDisplay";
+import StatusPage from "../Common/StatusPage";
 
 import {
   anchoriaImages,
@@ -17,33 +17,33 @@ const Samples = () => {
     {
       id: "herel-samples",
       heading: "Herel",
-      aboutClient: "About Client",
+      aboutClient: "About Project",
       aboutClientWriteUp:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Brand campaign visuals, seasonal announcements, and social media graphics crafted to communicate HEREL's identity with clarity and consistency.",
       images: herelImages,
     },
     {
       id: "boardroom-samples",
       heading: "Boardroom",
-      aboutClient: "About Client",
+      aboutClient: "About Project",
       aboutClientWriteUp:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Hospitality promotional flyers, curated menus, and event-focused visual designs tailored for Boardroom Apartments.",
       images: boardroomImages,
     },
     {
       id: "herelPlay-samples",
       heading: "HEREL PLAY",
-      aboutClient: "About Client",
+      aboutClient: "About Project",
       aboutClientWriteUp:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Vibrant countdown teasers, event posters, and digital engagement graphics designed for HEREL Play experiences.",
       images: herelPlayImage,
     },
     {
       id: "anchoria-samples",
       heading: "ANCHORIA",
-      aboutClient: "About Client",
+      aboutClient: "About Project",
       aboutClientWriteUp:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Financial highlights, product announcements, and clean informational graphics designed for Anchoria Asset Management.",
       images: anchoriaImages,
     },
   ];
@@ -52,13 +52,20 @@ const Samples = () => {
     triggerOnce: true,
   });
   const item = items.find((route) => route.id === id);
-  if (!item)
-    return <h1 className="text-center font-raleway text-lg">Item not found</h1>;
+  if (!item) {
+    return (
+      <StatusPage
+        eyebrow="//PROJECTS"
+        title="Project Not Found"
+        description="The requested project collection could not be found."
+      />
+    );
+  }
 
   return (
-    <div id="homeTop" className="mt-50 text-white">
+    <div id="homeTop" className="mt-28 md:mt-16 text-white">
       <div className="px-5">
-        <div className="flex-centralize px-5 mt-40">
+        <div className="flex-centralize px-5 mt-10">
           <motion.div
             ref={ref1}
             initial={{ y: 100, opacity: 0 }}
@@ -92,9 +99,15 @@ const Samples = () => {
 
         <div className="mt-15">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {item.images.map((items, index) => {
-              return <img key={index} src={items} alt="" className="" />;
-            })}
+            {item.images.map((src, index) => (
+              <img
+                key={index}
+                src={src}
+                alt={`${item.heading} sample ${index + 1}`}
+                decoding="async"
+                className="w-full h-auto rounded-lg"
+              />
+            ))}
           </div>
         </div>
       </div>

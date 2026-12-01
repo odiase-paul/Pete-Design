@@ -9,8 +9,6 @@ import {
   Home,
   Briefcase,
   Mail,
-  Heart,
-  Image,
   Calendar,
   ChevronLeft,
   PhoneCall,
@@ -35,13 +33,15 @@ const NavBar = () => {
         <header className="md:hidden max-md:fixed w-full bg-black-trans-2 backdrop-blur-[5px] text-gray-200 flex justify-between items-center p-4 z-40">
           <img
             src={profileImage}
-            alt="profile"
-            className={`rounded-full ${isOpen ? "w-10 h-10" : "w-10 h-7"}`}
+            alt="Peete Design profile"
+            className="rounded-full w-10 h-10 object-cover"
           />
 
-          <img className="w-25" src={logo} alt="" />
+          <img className="w-25" src={logo} alt="Peete Design logo" />
           <button
-            className="relative w-6 h-4 flex flex-col justify-between transition-all duration-300"
+            type="button"
+            aria-label="Toggle navigation menu"
+            className="relative w-6 h-4 flex flex-col justify-between transition-all duration-300 cursor-pointer"
             onClick={() => setMobileMenu(!mobileMenu)}
           >
             <motion.span
@@ -106,27 +106,33 @@ const NavBar = () => {
                 GALLERY
               </p>
               <NavItem
-                icon={<Heart size={18} />}
-                text="Weddings"
-                isOpen={true}
-                setMobileMenu={setMobileMenu}
-              />
-
-              <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
                 isOpen={true}
                 setMobileMenu={setMobileMenu}
+                route={"/events"}
               />
               <div className="mt-6 flex flex-col items-center">
                 <p className="text-sm text-gray-400 mb-2">Follow me:</p>
                 <div className="flex gap-2">
-                  <button className="bg-gray-800 p-2 rounded-lg">
+                  <a
+                    href="https://x.com/PeteOdiase?t=J1as9Axny3R_d34k_suqPw&s=09"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Peete Design on X"
+                    className="bg-gray-800 p-2 rounded-lg"
+                  >
                     <XIcon />
-                  </button>
-                  <button className="bg-gray-800 p-2 rounded-lg">
+                  </a>
+                  <a
+                    href="https://www.instagram.com/pete_odi?igsh=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Peete Design on Instagram"
+                    className="bg-gray-800 p-2 rounded-lg"
+                  >
                     <InstagramIcon />
-                  </button>
+                  </a>
                 </div>
               </div>
               <div className="text-xs text-gray-500 mt-4 flex flex-col items-center gap-2">
@@ -153,8 +159,10 @@ const NavBar = () => {
                 <img className="w-25" src={halfLogo} alt="" />
               )}
               <button
+                type="button"
+                aria-label="Toggle sidebar"
                 onClick={() => setIsOpen(!isOpen)}
-                className={`bg-gray-800 p-2 rounded-full z-30 absolute transition-all duration-300 top-10 ${
+                className={`bg-gray-800 p-2 rounded-full z-30 absolute transition-all duration-300 top-10 cursor-pointer ${
                   isOpen ? "left-60" : "left-11"
                 }`}
               >
@@ -195,15 +203,10 @@ const NavBar = () => {
                 <p className="text-xs text-gray-500 px-3 m-2">GALLERY</p>
               )}
               <NavItem
-                icon={<Heart size={18} />}
-                text="Weddings"
-                isOpen={isOpen}
-              />
-
-              <NavItem
                 icon={<Calendar size={18} />}
                 text="Events"
                 isOpen={isOpen}
+                route={"/events"}
               />
             </ul>
           </div>
@@ -235,12 +238,18 @@ const NavBar = () => {
                 <div className="flex gap-1">
                   <a
                     href="https://x.com/PeteOdiase?t=J1as9Axny3R_d34k_suqPw&s=09"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Peete Design on X"
                     className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right"
                   >
                     <XIcon />
                   </a>
                   <a
                     href="https://www.instagram.com/pete_odi?igsh=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Peete Design on Instagram"
                     className="bg-gray-800 p-3 rounded-t-lg border-b-2 border-gray-600 bg-gradient-to-r from-dark-left to-gray-right"
                   >
                     <InstagramIcon />
@@ -268,12 +277,7 @@ const NavBar = () => {
           className={`overflow-y-auto`}
           id="app-shell"
         >
-          <nav
-            style={{
-              width: isOpen ? "calc(98.8% - 255px)" : "calc(98.8% - 60px)",
-            }}
-            className={`hidden md:block fixed bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] border-b border-gray-800 z-20`}
-          >
+          <nav className="hidden md:block sticky top-0 w-full bg-black-trans text-white p-2 px-3 backdrop-blur-[7px] border-b border-gray-800 z-20">
             <div className="flex gap-5 justify-end">
               <div className="flex justify-center items-center gap-2 p-2">
                 <p className="text-gray-400">Available</p>
