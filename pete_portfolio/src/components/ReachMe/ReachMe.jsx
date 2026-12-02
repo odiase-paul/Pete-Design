@@ -102,6 +102,8 @@ const ReachMe = () => {
                 className="brightness-75 w-full rounded-2xl"
                 src={displayPicture}
                 alt=""
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="rounded-2xl p-5">

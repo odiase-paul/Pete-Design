@@ -30,6 +30,7 @@ const SampleDisplay = ({ images }) => {
             key={i}
             src={src}
             alt={`Sample slide ${i + 1}`}
+            loading="lazy"
             decoding="async"
             className="w-[160px] h-[170px] object-cover flex-shrink-0 rounded-2xl"
           />

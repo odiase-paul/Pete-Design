@@ -8,6 +8,8 @@ const Second = () => {
         className="bg-cover md:mt-10 lg:mt-0 lg:w-full brightness-70 rounded-lg"
         src={profileImage}
         alt=""
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );

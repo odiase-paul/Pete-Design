@@ -28,6 +28,7 @@ const ProjectCard = ({
           src={image}
           alt={title}
           loading="lazy"
+          decoding="async"
           className={`block w-full object-cover h-auto transform transition-all duration-500 ease-out ${
             hovered ? "scale-110 brightness-40" : ""
           }`}

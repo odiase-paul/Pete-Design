@@ -104,6 +104,7 @@ const Samples = () => {
                 key={index}
                 src={src}
                 alt={`${item.heading} sample ${index + 1}`}
+                loading="lazy"
                 decoding="async"
                 className="w-full h-auto rounded-lg"
               />

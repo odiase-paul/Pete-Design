@@ -68,10 +68,22 @@ const Fifth = () => {
         className="flex justify-between items-center mt-10 md:mt-20 px-5 brightness-90"
       >
         <div className="w-[48%] lg:w-[40%] h-fit ">
-          <img className="w-full h-full rounded-2xl" src={firstOne} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={firstOne}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="w-[48%] lg:w-[40%] h-fit">
-          <img className="w-full h-full rounded-2xl" src={firstTwo} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={firstTwo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </motion.div>
       <motion.div
@@ -82,7 +94,13 @@ const Fifth = () => {
         className="flex justify-center items-center mt-7 md:mt-30 px-5 brightness-90"
       >
         <div className="w-[55%] lg:w-[50%] h-fit">
-          <img className="w-full h-full rounded-2xl" src={second} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={second}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </motion.div>
       <motion.div
@@ -93,10 +111,22 @@ const Fifth = () => {
         className="flex justify-between items-center mt-7 md:mt-30 px-5 brightness-90"
       >
         <div className="w-[48%]  lg:w-[40%] h-fit">
-          <img className="w-full h-full rounded-2xl" src={thirdOne} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={thirdOne}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div className="w-[48%]  lg:w-[40%] h-fit">
-          <img className="w-full h-full rounded-2xl" src={thirdTwo} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={thirdTwo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </motion.div>
       <motion.div
@@ -107,7 +137,13 @@ const Fifth = () => {
         className="flex justify-center items-center mt-7 md:mt-30 px-5 brightness-90"
       >
         <div className="w-[55%] lg:w-[50%] h-fit">
-          <img className="w-full h-full rounded-2xl" src={fourth} alt="" />
+          <img
+            className="w-full h-full rounded-2xl"
+            src={fourth}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </motion.div>
     </div>
