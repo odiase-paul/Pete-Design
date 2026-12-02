@@ -1,5 +1,5 @@
 import React from "react";
-import profileImage from "/src/assets/largeProfileImage.jpg";
+import profileImage from "/src/assets/largeProfileImage.webp";
 
 const Second = () => {
   return (

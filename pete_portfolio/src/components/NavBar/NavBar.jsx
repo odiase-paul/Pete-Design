@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import profileImage from "/src/assets/profileImage.jpg";
+import profileImage from "/src/assets/profileImage.webp";
 import { AnimatePresence, motion } from "framer-motion";
 import NavItem from "./NavItem";
 import logo from "../../assets/Asset 1.png";

@@ -1,10 +1,10 @@
 import React from "react";
-import firstOne from "../../assets/image1.jpg";
-import firstTwo from "../../assets/image2.jpg";
-import second from "../../assets/image6.jpg";
-import thirdOne from "../../assets/image4.jpg";
-import thirdTwo from "../../assets/image5.jpg";
-import fourth from "../../assets/image3.jpg";
+import firstOne from "../../assets/image1.webp";
+import firstTwo from "../../assets/image2.webp";
+import second from "../../assets/image6.webp";
+import thirdOne from "../../assets/image4.webp";
+import thirdTwo from "../../assets/image5.webp";
+import fourth from "../../assets/image3.webp";
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
 const Fifth = () => {

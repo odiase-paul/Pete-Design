@@ -23,13 +23,13 @@ const ProjectCard = ({
       onMouseLeave={() => setHovered(false)}
       className="h-full flex flex-col gap-5"
     >
-      <div className="overflow-hidden rounded-xl">
+      <div className="aspect-[4/5] overflow-hidden rounded-xl">
         <img
           src={image}
           alt={title}
           loading="lazy"
           decoding="async"
-          className={`block w-full object-cover h-auto transform transition-all duration-500 ease-out ${
+          className={`block h-full w-full object-cover transform transition-all duration-500 ease-out ${
             hovered ? "scale-110 brightness-40" : ""
           }`}
         />

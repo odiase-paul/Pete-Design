@@ -1,5 +1,5 @@
 import { useState } from "react";
-import displayPicture from "/src/assets/_KTL5580.jpg";
+import displayPicture from "/src/assets/_KTL5580.webp";
 import { ArrowUpRight } from "lucide-react";
 
 const RECIPIENT_EMAIL =

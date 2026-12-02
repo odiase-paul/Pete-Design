@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import image1 from "/src/assets/image1.jpg";
-import image2 from "/src/assets/image2.jpg";
-import image3 from "/src/assets/image3.jpg";
-import image4 from "/src/assets/image4.jpg";
-import image5 from "/src/assets/image5.jpg";
-import image6 from "/src/assets/image6.jpg";
+import image1 from "/src/assets/image1.webp";
+import image2 from "/src/assets/image2.webp";
+import image3 from "/src/assets/image3.webp";
+import image4 from "/src/assets/image4.webp";
+import image5 from "/src/assets/image5.webp";
+import image6 from "/src/assets/image6.webp";
 import logo from "/src/assets/Asset 1.png";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";

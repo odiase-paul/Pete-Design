@@ -31,14 +31,14 @@ const Events = () => {
         {allGalleryImages.map((src, index) => (
           <div
             key={index}
-            className="overflow-hidden rounded-xl bg-dark-left"
+            className="aspect-[4/5] overflow-hidden rounded-xl bg-dark-left"
           >
             <img
               src={src}
               alt={`Event design ${index + 1}`}
               loading="lazy"
               decoding="async"
-              className="block w-full h-auto object-cover transition-transform duration-300 hover:scale-105"
+              className="block h-full w-full object-contain transition-transform duration-300 hover:scale-105"
             />
           </div>
         ))}

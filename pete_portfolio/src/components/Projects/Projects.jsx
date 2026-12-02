@@ -1,9 +1,9 @@
 import { useInView } from "react-intersection-observer";
 import { motion } from "framer-motion";
-import herel from "../../assets/HEREL/Legacy.jpg";
-import love from "../../assets/image4.jpg";
-import herelPlay from "../../assets/HEREL Play/Bvndle Coin.jpg";
-import anchoria from "../../assets/Anchoria Asset Management/Childrens Day 25.jpg";
+import herel from "../../assets/HEREL/Legacy.webp";
+import love from "../../assets/image4.webp";
+import herelPlay from "../../assets/HEREL Play/Bvndle Coin.webp";
+import anchoria from "../../assets/Anchoria Asset Management/Childrens Day 25.webp";
 import ProjectCard from "../Common/ProjectCard";
 
 const Projects = () => {

@@ -1,5 +1,5 @@
-import herel from "../../assets/HEREL/Beyond.jpg";
-import love from "../../assets/image4.jpg";
+import herel from "../../assets/HEREL/Beyond.webp";
+import love from "../../assets/image4.webp";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useInView } from "react-intersection-observer";

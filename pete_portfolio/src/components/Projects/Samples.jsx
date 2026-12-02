@@ -100,14 +100,18 @@ const Samples = () => {
         <div className="mt-15">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {item.images.map((src, index) => (
-              <img
+              <div
                 key={index}
-                src={src}
-                alt={`${item.heading} sample ${index + 1}`}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto rounded-lg"
-              />
+                className="aspect-[4/5] overflow-hidden rounded-lg bg-dark-left"
+              >
+                <img
+                  src={src}
+                  alt={`${item.heading} sample ${index + 1}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
+              </div>
             ))}
           </div>
         </div>
